@@ -177,6 +177,63 @@ body{
 .note-input:focus{outline:none;background:#f7f8fa}
 .stamp{font-size:10.5px;color:#b3b8c1;white-space:nowrap;flex:0 0 auto}
 
+/* ---------- Pestañas ---------- */
+[hidden]{display:none!important}
+.tabs{
+  display:flex;gap:4px;margin:0 0 20px;border-bottom:1px solid var(--line);
+  flex-wrap:wrap;
+}
+.tab{
+  border:0;background:transparent;padding:12px 16px 13px;margin-bottom:-1px;
+  border-bottom:3px solid transparent;border-radius:10px 10px 0 0;
+  font:600 13.5px/1 inherit;color:var(--muted);cursor:pointer;
+  transition:color .15s,background .15s,border-color .15s;
+}
+.tab:hover{color:var(--ink);background:#f3f5f9}
+.tab[aria-selected="true"]{color:var(--navy);border-bottom-color:var(--wine);background:#fff}
+
+/* ---------- Programa de presidentes y lectores ---------- */
+.rposter{
+  background:var(--card);border:1px solid #edeff3;border-radius:var(--radius);
+  box-shadow:0 1px 2px rgba(17,24,39,.04),0 18px 44px -30px rgba(17,24,39,.45);
+  overflow:hidden;
+}
+.r-head{padding:32px 22px 28px;text-align:center}
+.r-title{
+  margin:0;font-size:40px;line-height:1.04;font-weight:800;letter-spacing:.015em;
+  text-transform:uppercase;color:#6c4e9b;
+}
+.r-sub{margin:10px 0 0;font-size:14.5px;font-weight:700;color:#6c4e9b}
+.rtable{width:100%;border-collapse:collapse;table-layout:fixed;min-width:520px}
+.rtable thead th{
+  background:#6c4e9b;color:#fff;padding:16px 14px;
+  font-size:12.5px;font-weight:700;letter-spacing:.05em;text-transform:uppercase;
+  text-align:left;white-space:nowrap;
+}
+.rtable thead th.r-month{padding-left:26px;font-size:15px;letter-spacing:.07em}
+.rtable tbody th{
+  background:#ede8f4;border-bottom:1px solid #d9d3e3;border-right:1px solid #d9d3e3;
+  padding:18px 6px;text-align:center;font-size:16px;font-weight:700;color:var(--ink);
+}
+.rtable tbody td{
+  border-bottom:1px solid #d9d3e3;border-right:1px solid #d9d3e3;
+  padding:8px 14px;vertical-align:middle;
+}
+.rtable tbody td:last-child{border-right:0}
+.rtable tbody tr:last-child th,
+.rtable tbody tr:last-child td{border-bottom:0}
+.rname-input{
+  display:block;width:100%;border:1px solid transparent;border-radius:7px;
+  background:transparent;color:var(--ink);font:400 15px/1.5 inherit;
+  padding:5px 7px;margin-left:-7px;
+}
+.rname-input:hover{background:#f7f5fb}
+.rname-input:focus{outline:none;background:#fff;border-color:#b9a6d6;box-shadow:0 0 0 3px #eee8f7}
+.rname-input.skillbad{background:#fff5f5;border-color:#efb3b3;color:#9a3412}
+.rname-input.skillbad:focus{box-shadow:0 0 0 3px #fde8e8;border-color:#dd9a9a}
+.rname-input::placeholder{color:#c4c9d2}
+.rprow .pname{background:#f8f7fc}
+
 /* ---------- Paneles ---------- */
 .panel{
   background:#fff;border:1px solid var(--line);border-radius:18px;padding:19px 20px;
@@ -186,6 +243,48 @@ body{
   margin:0 0 14px;font-size:10.5px;font-weight:700;letter-spacing:.14em;
   text-transform:uppercase;color:var(--muted);
 }
+
+/* ---------- Días de reunión ---------- */
+.days-body{padding:0 20px 20px}
+.daycards{display:grid;gap:10px}
+.daycard{
+  background:#f8fafc;border:1px solid #e6eaf0;border-radius:14px;
+  padding:12px 13px 13px;transition:background .15s,border-color .15s,box-shadow .15s;
+}
+.daycard:hover{background:#fff;border-color:#d7e0ea;box-shadow:0 6px 18px -14px rgba(15,23,42,.4)}
+.daycard-weekend{background:#fbf9fe;border-color:#ece4f6}
+.daycard-weekend:hover{background:#fff;border-color:#e0d3f1}
+.dc-head{display:flex;align-items:center;gap:7px;margin-bottom:10px}
+.dc-title{font-size:10.5px;font-weight:700;letter-spacing:.09em;text-transform:uppercase;color:#64748b}
+.dc-tag{
+  margin-left:auto;padding:3px 7px;border-radius:999px;
+  background:#f0eafa;border:1px solid #e2d6f3;color:#7c5ca8;
+  font-size:9px;font-weight:700;letter-spacing:.07em;text-transform:uppercase;
+}
+.dc-label{display:block;margin:0 0 4px 2px;font-size:10.5px;font-weight:600;color:#8b97a8}
+.dc-label + select,.dc-label + input{margin-bottom:9px}
+.daycard select,
+.daycard input[type=text]{
+  width:100%;padding:8px 10px;border:1px solid #e2e7ee;border-radius:9px;
+  background:#fff;color:var(--ink);font:500 12.5px/1.3 inherit;
+}
+.daycard select:focus,
+.daycard input[type=text]:focus{outline:none;border-color:#9db4cd;box-shadow:0 0 0 3px #e3ebf4}
+.dc-dates{
+  display:flex;align-items:center;flex-wrap:wrap;gap:4px;
+  margin-top:2px;padding-top:9px;border-top:1px dashed #e5eaf1;
+}
+.dc-dlabel{
+  margin-right:2px;font-size:9px;font-weight:700;letter-spacing:.08em;
+  text-transform:uppercase;color:#a3b0c2;
+}
+.dc-chip{
+  display:inline-flex;align-items:center;justify-content:center;
+  min-width:21px;height:19px;padding:0 5px;border-radius:6px;
+  background:#eef2f8;color:#4a5b70;font-size:10.5px;font-weight:600;
+}
+.dc-chip.next{background:var(--navy);color:#fff}
+.dc-empty{font-size:10.5px;color:#b3b8c1}
 .field{margin-bottom:14px}
 .field:last-child{margin-bottom:0}
 .field > label{display:block;font-size:12.5px;font-weight:600;color:var(--ink-2);margin-bottom:6px}
@@ -202,8 +301,7 @@ body{
 }
 .checkline input{width:15px;height:15px;accent-color:#002855;cursor:pointer;margin:0}
 .hint{margin:6px 0 0;font-size:11.5px;line-height:1.45;color:var(--faint)}
-.avail-group + .avail-group{margin-top:12px}
-.avail-group h4,.rgroup h4{
+.rgroup h4{
   margin:0 0 8px;font-size:10.5px;font-weight:700;letter-spacing:.1em;
   text-transform:uppercase;color:#a3b0c2;
 }
@@ -310,6 +408,14 @@ details.help li{margin-bottom:4px}
   .dayname{font-size:13px}
   .daydate{font-size:10.5px;margin-top:4px}
   .poster-foot{padding:10px 16px 12px}
+  .r-head{padding:24px 14px 22px}
+  .r-title{font-size:27px}
+  .r-sub{font-size:12.5px}
+  .rtable thead th{padding:13px 8px;font-size:10.5px}
+  .rtable thead th.r-month{padding-left:14px;font-size:12px}
+  .rtable tbody th{padding:14px 4px;font-size:14px}
+  .rtable tbody td{padding:5px 7px}
+  .rname-input{font-size:13px;padding:4px 5px;margin-left:-5px}
 }
 </style>
 </head>
@@ -319,7 +425,7 @@ details.help li{margin-bottom:4px}
     <div>
       <p class="eyebrow">Programa mensual</p>
       <h1>Reuniones de la congregación</h1>
-      <p class="tagline">Audio &amp; Video · Micrófono · Plataforma · Acomodadores</p>
+      <p class="tagline" id="heroTagline">Audio &amp; Video · Micrófono · Plataforma · Acomodadores</p>
     </div>
     <div class="hero-tools">
       <div class="weeknav">
@@ -337,8 +443,14 @@ details.help li{margin-bottom:4px}
     </div>
   </header>
 
+  <nav class="tabs" role="tablist" aria-label="Programas">
+    <button class="tab" id="tabMech" type="button" role="tab" aria-selected="true" aria-controls="panelMech" data-tab="mech">Tareas mecánicas</button>
+    <button class="tab" id="tabReaders" type="button" role="tab" aria-selected="false" aria-controls="panelReaders" data-tab="readers">Lectores y Presidentes</button>
+  </nav>
+
   <div class="layout">
     <main class="main">
+      <div class="tabpanel" id="panelMech" role="tabpanel" aria-labelledby="tabMech">
       <section class="poster" id="poster">
         <div class="poster-head">
           <p class="p-eyebrow">Programa de reuniones</p>
@@ -374,11 +486,69 @@ details.help li{margin-bottom:4px}
         </div>
       </section>
       <div id="warnings"></div>
+      </div>
+
+      <div class="tabpanel" id="panelReaders" role="tabpanel" aria-labelledby="tabReaders" hidden>
+        <section class="poster rposter" id="readerPoster">
+          <div class="r-head">
+            <h2 class="r-title">Presidentes y lectores</h2>
+            <p class="r-sub">Reunión de fin de semana</p>
+          </div>
+          <div class="table-scroll">
+            <table class="rtable">
+              <colgroup>
+                <col style="width:26%">
+                <col style="width:37%">
+                <col style="width:37%">
+              </colgroup>
+              <thead>
+                <tr>
+                  <th scope="col" class="r-month" id="readerMonthHead">—</th>
+                  <th scope="col">Presidente</th>
+                  <th scope="col">Lector</th>
+                </tr>
+              </thead>
+              <tbody id="readerBody"></tbody>
+            </table>
+          </div>
+        </section>
+        <div id="readerWarnings"></div>
+      </div>
     </main>
 
     <aside class="side">
-      <section class="panel">
-        <h3>Ajustes</h3>
+      <details class="panel days-panel" data-tab="mech">
+        <summary>
+          <h3>Días de reunión</h3>
+          <span class="sumright"><span class="caret">▾</span></span>
+        </summary>
+        <div class="days-body">
+          <div class="daycards">
+            <div class="daycard">
+              <div class="dc-head">
+                <span class="dc-title">Reunión de entre semana</span>
+              </div>
+              <label class="dc-label" for="day1Sel">Día de la semana</label>
+              <select id="day1Sel"></select>
+              <div class="dc-dates" id="day1Dates"></div>
+            </div>
+
+            <div class="daycard daycard-weekend">
+              <div class="dc-head">
+                <span class="dc-title">Reunión de fin de semana</span>
+                <span class="dc-tag">L&amp;P</span>
+              </div>
+              <label class="dc-label" for="day2Sel">Día de la semana</label>
+              <select id="day2Sel"></select>
+              <div class="dc-dates" id="day2Dates"></div>
+            </div>
+          </div>
+          <p class="hint">El día de fin de semana es el que usa también «Presidentes y Lectores». Las fechas se actualizan según el mes elegido.</p>
+        </div>
+      </details>
+
+      <section class="panel" data-tab="mech">
+        <h3>Ajustes de tareas mecánicas</h3>
         <div class="field">
           <label for="ushersSel">Acomodadores por reunión</label>
           <select id="ushersSel">
@@ -401,20 +571,9 @@ details.help li{margin-bottom:4px}
             Incluir semanas ya pasadas
           </label>
         </div>
-        <div class="field">
-          <label for="day1Sel">Día de reunión 1</label>
-          <select id="day1Sel"></select>
-          <input type="text" id="day1Name" placeholder="Nombre" maxlength="20">
-        </div>
-        <div class="field">
-          <label for="day2Sel">Día de reunión 2</label>
-          <select id="day2Sel"></select>
-          <input type="text" id="day2Name" placeholder="Nombre" maxlength="20">
-        </div>
-        <p class="hint">Elegí los días de la semana en que se reúnen. Al cambiarlo se regenera el mes.</p>
       </section>
 
-      <details class="panel" id="peoplePanel">
+      <details class="panel" id="peoplePanel" data-tab="mech">
         <summary>
           <h3>Hermanos y ancianos</h3>
           <span class="sumright"><span class="badge" id="peopleCount">0</span><span class="caret">▾</span></span>
@@ -422,11 +581,17 @@ details.help li{margin-bottom:4px}
         <div class="roster-body" id="rosterBody"></div>
       </details>
 
-      <section class="panel">
-        <h3>Disponibilidad del mes</h3>
-        <div id="availList"></div>
-        <p class="hint">Destildá a quien no esté disponible este mes. Se regenera el mes.</p>
-      </section>
+      <details class="panel" id="readersPanel" data-tab="readers" open>
+        <summary>
+          <h3>Nombres para Presidentes y Lectores</h3>
+          <span class="sumright"><span class="badge" id="readerCount">0</span><span class="caret">▾</span></span>
+        </summary>
+        <div class="roster-body">
+          <div class="rlist" id="readerList"></div>
+          <button class="btn ghost tiny radd" id="readerAdd" type="button">+ Agregar nombre</button>
+          <p class="hint">Son solo para este programa. Marcá <b>P</b> si puede presidir y <b>L</b> si puede leer. En cada casilla podés elegir un nombre de la lista o escribir otro texto, por ejemplo «Asamblea Regional».</p>
+        </div>
+      </details>
 
       <section class="panel">
         <h3>Compartir y respaldar</h3>
@@ -435,9 +600,6 @@ details.help li{margin-bottom:4px}
             <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413Z"/></svg>
             Compartir link
           </button>
-          <button class="btn ghost tiny" id="shareLinkDataBtn" type="button">Compartir link + mis datos</button>
-          <button class="btn primary tiny" id="sendDataBtn" type="button">Descargar app + mis datos</button>
-          <button class="btn ghost tiny" id="sendAppBtn" type="button">Descargar app (sin datos)</button>
           <div style="display:flex;gap:8px;flex-wrap:wrap">
             <button class="btn ghost tiny" id="backupBtn" type="button">Guardar copia</button>
             <button class="btn ghost tiny" id="restoreBtn" type="button">Restaurar copia</button>
@@ -448,15 +610,16 @@ details.help li{margin-bottom:4px}
           <summary>Qué hace cada botón</summary>
           <ul>
             <li><b>Compartir link</b>: manda la dirección del programa. La otra persona lo abre con sus propios datos (o de fábrica si es la primera vez).</li>
-            <li><b>Compartir link + mis datos</b>: la dirección lleva tus datos adentro. Al abrirla, pregunta si los quiere cargar. Viaja en el link, no por ningún servidor.</li>
-            <li><b>App + mis datos</b>: un archivo con el programa y tu mes cargado. Al abrirlo, también pregunta antes de reemplazar.</li>
-            <li><b>App sin datos</b>: el programa con la lista de publicadores y ancianos, pero sin ninguna asignación.</li>
-            <li><b>Guardar copia</b> / <b>Restaurar copia</b>: respaldo en un archivo chiquito, para mover los datos entre dispositivos.</li>
+            <li><b>Guardar copia</b> / <b>Restaurar copia</b>: respaldo en un archivo chiquito, para mover los datos entre dispositivos. Incluye los dos programas.</li>
           </ul>
         </details>
+        <div style="margin-top:14px;border-top:1px solid var(--line-soft);padding-top:12px">
+          <button class="linkbtn" id="resetBtn" type="button">Borrar datos guardados</button>
+        </div>
+        <input type="file" id="restoreFile" accept="application/json,.json" style="display:none">
       </section>
 
-      <section class="panel">
+      <section class="panel" data-tab="mech">
         <h3>Reglas aplicadas</h3>
         <ul style="margin:0;padding-left:16px;font-size:11.5px;line-height:1.65;color:var(--muted)">
           <li>2 en Audio &amp; Video y 2 en Micrófono por reunión.</li>
@@ -477,15 +640,35 @@ details.help li{margin-bottom:4px}
             <li>Para compartir el programa, usá «Compartir y respaldar».</li>
           </ul>
         </details>
-        <div style="margin-top:14px;border-top:1px solid var(--line-soft);padding-top:12px">
-          <button class="linkbtn" id="resetBtn" type="button">Borrar datos guardados</button>
-        </div>
-        <input type="file" id="restoreFile" accept="application/json,.json" style="display:none">
+      </section>
+
+      <section class="panel" data-tab="readers">
+        <h3>Cómo funciona</h3>
+        <ul style="margin:0;padding-left:16px;font-size:11.5px;line-height:1.65;color:var(--muted)">
+          <li>Usa el día de fin de semana configurado en «Tareas mecánicas»; no hace falta repetirlo acá.</li>
+          <li>En la lista de nombres, marcá <b>P</b> si puede presidir y <b>L</b> si puede leer.</li>
+          <li>Las sugerencias de cada casilla muestran solo a quienes tienen marcado ese papel.</li>
+          <li>Tocá cada casilla para elegir un nombre o escribir otro texto.</li>
+          <li>Los textos que no están en la lista (por ejemplo «Asamblea Regional») salen en negrita en el JPG.</li>
+          <li>«Sugerir nombres» completa solo las filas que están vacías.</li>
+          <li>«Descargar JPG» genera la imagen de este programa.</li>
+        </ul>
+        <details class="help">
+          <summary>Cómo usar</summary>
+          <ul>
+            <li>Elegí el mes con ‹ › o con el selector de arriba.</li>
+            <li>Agregá o quitá nombres en «Nombres para Presidentes y Lectores», y marcá P/L según lo que pueda hacer cada uno.</li>
+            <li>El día de fin de semana se comparte con Tareas mecánicas.</li>
+            <li>Los cambios se guardan solos en este navegador.</li>
+          </ul>
+        </details>
       </section>
     </aside>
   </div>
 </div>
 <div class="toast" id="toast" role="status" aria-live="polite"></div>
+<datalist id="readerNamesP"></datalist>
+<datalist id="readerNamesL"></datalist>
 <script>
 (function () {
   'use strict';
@@ -509,6 +692,13 @@ details.help li{margin-bottom:4px}
     { name: 'Alberto Bogado',   skills: 'M',    elder: true },
     { name: 'Roberto Gomez',    skills: 'M',    elder: true }
   ];
+
+  const DEFAULT_CONGREGATION = 'Congregación Centro Posadas';
+  // Cada persona del programa de Lectores y Presidentes puede tener:
+  //   P = Presidencia, L = Lectura. Al crear la lista, todos arrancan con las dos.
+  const DEFAULT_READER_PEOPLE = DEFAULT_PEOPLE.map(function (p) {
+    return { name: p.name, skills: 'PL' };
+  });
 
   const ROLES = [
     { key: 'S', label: 'Audio & Video', color: '#800020', count: 2 },
@@ -617,24 +807,81 @@ details.help li{margin-bottom:4px}
     return TODAY.getDate() + ' de ' + MONTHS[TODAY.getMonth()] + ' de ' + TODAY.getFullYear();
   }
 
+  // Día de fin de semana: se comparte con el programa de tareas mecánicas.
+  function weekendDay() {
+    const days = state.meetingDays || [];
+    return days.filter(function (d) { return d.weekday === 0; })[0] ||
+           days.filter(function (d) { return d.weekday === 6; })[0] ||
+           days[1] || days[0] || { key: 'sat', name: 'Domingo', weekday: 0 };
+  }
+
+  function datesForWeekdayInMonth(weekday) {
+    const p = state.month.split('-').map(Number);
+    const last = new Date(p[0], p[1], 0).getDate();
+    const wd = Number(weekday);
+    const out = [];
+    for (let d = 1; d <= last; d++) {
+      const dt = new Date(p[0], p[1] - 1, d);
+      if (dt.getDay() === wd) out.push(dt);
+    }
+    return out;
+  }
+
+  // Fechas del mes que caen en el día de fin de semana. La clave es el jueves
+  // de esa semana, así la asignación sigue a la semana si cambia el día.
+  function readerDates() {
+    const wd = Number.isFinite(weekendDay().weekday) ? weekendDay().weekday : 0;
+    return datesForWeekdayInMonth(wd).map(function (dt) {
+      return { date: dt, key: ymd(thursdayOf(dt)) };
+    });
+  }
+
+  const READER_ROLES = [
+    { key: 'P', label: 'Presidencia', field: 'p' },
+    { key: 'L', label: 'Lectura',     field: 'l' }
+  ];
+
+  function readerPerson(name) {
+    if (!name) return null;
+    return state.readers.people.filter(function (p) { return p.name === name; })[0] || null;
+  }
+  function canReaderRole(person, role) {
+    return !!person && (person.skills || '').indexOf(role) !== -1;
+  }
+  function canReaderRoleByName(name, role) {
+    return canReaderRole(readerPerson(name), role);
+  }
+  function isReaderName(name) {
+    return !!readerPerson(name);
+  }
+  function normalizeReaderSkills(skills) {
+    return String(skills || '').split('').filter(function (c) {
+      return c === 'P' || c === 'L';
+    }).join('');
+  }
+
   /* ============================================================
      3. ESTADO
      ============================================================ */
 
   function defaultState() {
     return {
-      congregation: 'Congregación',
+      congregation: DEFAULT_CONGREGATION,
       ushers: 1,
       eldersReplace: true,
       showPast: false,
       month: monthKeyOf(TODAY),
       people: DEFAULT_PEOPLE.map(function (p) { return Object.assign({}, p); }),
       weeks: {},
-      unavailable: {},
       manual: {},
       seeds: {},
       notes: {},
-      meetingDays: DEFAULT_MEETING_DAYS.map(function (d) { return Object.assign({}, d); })
+      meetingDays: DEFAULT_MEETING_DAYS.map(function (d) { return Object.assign({}, d); }),
+      readers: {
+        people: DEFAULT_READER_PEOPLE.map(function (p) { return Object.assign({}, p); }),
+        assign: {}
+      },
+      tab: 'mech'
     };
   }
 
@@ -646,13 +893,41 @@ details.help li{margin-bottom:4px}
       state.people = DEFAULT_PEOPLE.map(function (p) { return Object.assign({}, p); });
     }
     state.weeks = (saved && saved.weeks) || {};
-    state.unavailable = (saved && saved.unavailable) || {};
     state.manual = (saved && saved.manual) || {};
     state.seeds = (saved && saved.seeds) || {};
     state.notes = (saved && saved.notes) || {};
     state.meetingDays = (saved && saved.meetingDays)
       ? saved.meetingDays.map(function (d) { return Object.assign({}, d); })
       : DEFAULT_MEETING_DAYS.map(function (d) { return Object.assign({}, d); });
+    if (!state.congregation || !String(state.congregation).trim() ||
+        state.congregation === 'Congregación') {
+      state.congregation = DEFAULT_CONGREGATION;
+    }
+    const rd = (saved && saved.readers) || {};
+    let readerPeople;
+    if (Array.isArray(rd.people)) {
+      readerPeople = rd.people.map(function (item) {
+        if (typeof item === 'string') return { name: item, skills: 'PL' };
+        if (!item || typeof item !== 'object') return { name: String(item || ''), skills: 'PL' };
+        return {
+          name: String(item.name || ''),
+          skills: normalizeReaderSkills(item.skills)
+        };
+      });
+    } else {
+      // Primera vez con datos viejos: arranca con los nombres que ya usa la congregación.
+      readerPeople = state.people
+        .filter(function (p) { return p && p.name && p.name.trim(); })
+        .map(function (p) { return { name: p.name, skills: 'PL' }; });
+      if (!readerPeople.length) {
+        readerPeople = DEFAULT_READER_PEOPLE.map(function (p) { return Object.assign({}, p); });
+      }
+    }
+    state.readers = {
+      people: readerPeople,
+      assign: (rd.assign && typeof rd.assign === 'object') ? rd.assign : {}
+    };
+    state.tab = state.tab === 'readers' ? 'readers' : 'mech';
     if (!/^\d{4}-\d{2}$/.test(state.month)) state.month = monthKeyOf(TODAY);
   }
 
@@ -686,7 +961,7 @@ details.help li{margin-bottom:4px}
     if (!el) return;
     if (storageOK) {
       el.textContent = 'Los cambios se guardan solo en este navegador y dispositivo. ' +
-        'Para pasar todo a otro equipo usá «Compartir link + mis datos» o «Guardar copia».';
+        'Para pasar todo a otro equipo usá «Guardar copia» y después «Restaurar copia».';
       el.style.color = '';
     } else {
       el.textContent = 'Este navegador no permite guardar datos (todo se pierde al cerrar). ' +
@@ -711,10 +986,40 @@ details.help li{margin-bottom:4px}
   function renderDaySettings() {
     var d1 = state.meetingDays[0] || {};
     var d2 = state.meetingDays[1] || {};
-    $('#day1Sel').value = String(d1.weekday !== undefined ? d1.weekday : 4);
-    $('#day1Name').value = d1.name || '';
-    $('#day2Sel').value = String(d2.weekday !== undefined ? d2.weekday : 0);
-    $('#day2Name').value = d2.name || '';
+    var w1 = d1.weekday !== undefined ? d1.weekday : 4;
+    var w2 = d2.weekday !== undefined ? d2.weekday : 0;
+    $('#day1Sel').value = String(w1);
+    $('#day2Sel').value = String(w2);
+    renderDayDates($('#day1Dates'), w1);
+    renderDayDates($('#day2Dates'), w2);
+  }
+
+  function renderDayDates(el, weekday) {
+    if (!el) return;
+    el.innerHTML = '';
+    const dates = datesForWeekdayInMonth(weekday);
+    const label = document.createElement('span');
+    label.className = 'dc-dlabel';
+    label.textContent = 'Fechas';
+    el.appendChild(label);
+    if (!dates.length) {
+      const empty = document.createElement('span');
+      empty.className = 'dc-empty';
+      empty.textContent = 'Sin fechas este mes';
+      el.appendChild(empty);
+      return;
+    }
+    let nextMarked = false;
+    dates.forEach(function (dt) {
+      const chip = document.createElement('span');
+      chip.className = 'dc-chip';
+      if (!nextMarked && dt >= TODAY) {
+        chip.classList.add('next');
+        nextMarked = true;
+      }
+      chip.textContent = String(dt.getDate());
+      el.appendChild(chip);
+    });
   }
 
   function downloadFile(name, blob) {
@@ -748,12 +1053,13 @@ details.help li{margin-bottom:4px}
   function buildAppHtml(embedded) {
     const clone = document.documentElement.cloneNode(true);
 
-    ['#schedBody', '#availList', '#rosterBody', '#warnings'].forEach(function (sel) {
+    ['#schedBody', '#rosterBody', '#warnings',
+     '#readerBody', '#readerList', '#readerWarnings', '#readerNamesP', '#readerNamesL'].forEach(function (sel) {
       const el = clone.querySelector(sel);
       if (el) el.innerHTML = '';
     });
     [['#monthLabel', '—'], ['#posterMonth', '—'], ['#stamp', ''], ['#peopleCount', '0'],
-     ['#storeHint', ''], ['#toast', '']].forEach(function (pair) {
+     ['#readerCount', '0'], ['#readerMonthHead', '—'], ['#storeHint', ''], ['#toast', '']].forEach(function (pair) {
       const el = clone.querySelector(pair[0]);
       if (el) el.textContent = pair[1];
     });
@@ -761,7 +1067,7 @@ details.help li{margin-bottom:4px}
     if (clToast) clToast.classList.remove('show');
 
     // Los botones de link solo sirven cuando la página está publicada (http/https).
-    ['#shareLinkBtn', '#shareLinkDataBtn'].forEach(function (sel) {
+    ['#shareLinkBtn'].forEach(function (sel) {
       const el = clone.querySelector(sel);
       if (el) el.style.display = 'none';
     });
@@ -1004,9 +1310,6 @@ details.help li{margin-bottom:4px}
     return state.people.filter(function (p) { return p.name && p.name.trim(); });
   }
   function canRole(p, role) { return !!p && (p.skills || '').indexOf(role) !== -1; }
-  function isAvailable(name, mk) {
-    return (state.unavailable[mk] || []).indexOf(name) === -1;
-  }
   function rotate(arr, off) {
     if (!arr.length) return [];
     const r = ((off % arr.length) + arr.length) % arr.length;
@@ -1034,7 +1337,7 @@ details.help li{margin-bottom:4px}
     return future.length ? future : all;
   }
 
-  function pickFor(role, meetingRoles, used, unavailable, counts, roleCounts, wi, seed) {
+  function pickFor(role, meetingRoles, used, counts, roleCounts, wi, seed) {
     const pool = activePeople().filter(function (p) { return canRole(p, role); });
     const nonElders = pool.filter(function (p) { return !p.elder; });
     const elders = pool.filter(function (p) { return p.elder; });
@@ -1043,7 +1346,7 @@ details.help li{margin-bottom:4px}
     if (state.eldersReplace) ordered = ordered.concat(rotate(elders, wi + seed * 2));
 
     ordered = ordered.filter(function (p) {
-      return !unavailable.has(p.name) && !used.has(p.name);
+      return !used.has(p.name);
     });
     if (!ordered.length) return '';
 
@@ -1062,7 +1365,6 @@ details.help li{margin-bottom:4px}
   function generateWeek(key) {
     const wi = weekIndex(key);
     const seed = state.seeds[key] || 0;
-    const unavailable = new Set(state.unavailable[state.month] || []);
     const counts = new Map();
     const roleCounts = new Map();
 
@@ -1076,7 +1378,7 @@ details.help li{margin-bottom:4px}
       ['S', 'P', 'A', 'M'].forEach(function (role) {
         const need = role === 'A' ? state.ushers : ROLE_COUNT[role];
         for (let i = 0; i < need; i++) {
-          const name = pickFor(role, sched[m.key], used, unavailable, counts, roleCounts, wi, seed);
+          const name = pickFor(role, sched[m.key], used, counts, roleCounts, wi, seed);
           if (name) {
             used.add(name);
             counts.set(name, (counts.get(name) || 0) + 1);
@@ -1113,6 +1415,24 @@ details.help li{margin-bottom:4px}
           sched[m.key][r] = arr;
         });
       });
+    });
+  }
+
+  function readerAssignMonth() {
+    if (!state.readers.assign[state.month]) state.readers.assign[state.month] = {};
+    return state.readers.assign[state.month];
+  }
+
+  function ensureReaders() {
+    const map = readerAssignMonth();
+    readerDates().forEach(function (r) {
+      const rec = map[r.key];
+      if (!rec || typeof rec !== 'object') {
+        map[r.key] = { p: '', l: '' };
+      } else {
+        if (typeof rec.p !== 'string') rec.p = '';
+        if (typeof rec.l !== 'string') rec.l = '';
+      }
     });
   }
 
@@ -1223,47 +1543,6 @@ details.help li{margin-bottom:4px}
 
         tbody.appendChild(tr);
       });
-    });
-  }
-
-  function renderAvailability() {
-    const box = $('#availList');
-    box.innerHTML = '';
-    const pool = activePeople();
-    const groups = [
-      { label: 'Hermanos', list: pool.filter(function (p) { return !p.elder; }) },
-      { label: 'Ancianos', list: pool.filter(function (p) { return p.elder; }) }
-    ];
-    groups.forEach(function (g) {
-      if (!g.list.length) return;
-      const wrap = document.createElement('div');
-      wrap.className = 'avail-group';
-      const h = document.createElement('h4');
-      h.textContent = g.label;
-      wrap.appendChild(h);
-      const chips = document.createElement('div');
-      chips.className = 'chips';
-      g.list.forEach(function (p) {
-        const label = document.createElement('label');
-        label.className = 'chip';
-        const inp = document.createElement('input');
-        inp.type = 'checkbox';
-        inp.checked = isAvailable(p.name, state.month);
-        inp.dataset.name = p.name;
-        inp.addEventListener('change', onAvailabilityChange);
-        const span = document.createElement('span');
-        span.textContent = p.name;
-        if (p.elder) {
-          const em = document.createElement('em');
-          em.textContent = 'anc.';
-          span.appendChild(em);
-        }
-        label.appendChild(inp);
-        label.appendChild(span);
-        chips.appendChild(label);
-      });
-      wrap.appendChild(chips);
-      box.appendChild(wrap);
     });
   }
 
@@ -1384,6 +1663,164 @@ details.help li{margin-bottom:4px}
     box.appendChild(div);
   }
 
+  function renderReaderOptions() {
+    READER_ROLES.forEach(function (role) {
+      const dl = $('#' + (role.key === 'P' ? 'readerNamesP' : 'readerNamesL'));
+      if (!dl) return;
+      dl.innerHTML = '';
+      state.readers.people.forEach(function (person) {
+        if (!person.name || !person.name.trim()) return;
+        if (!canReaderRole(person, role.key)) return;
+        const o = document.createElement('option');
+        o.value = person.name;
+        dl.appendChild(o);
+      });
+    });
+  }
+
+  function buildReaderInput(field, key, value) {
+    const roleKey = field === 'p' ? 'P' : 'L';
+    const inp = document.createElement('input');
+    inp.type = 'text';
+    inp.className = 'rname-input';
+    inp.value = value || '';
+    inp.placeholder = '—';
+    inp.spellcheck = false;
+    inp.setAttribute('list', roleKey === 'P' ? 'readerNamesP' : 'readerNamesL');
+    inp.dataset.field = field;
+    inp.dataset.key = key;
+    inp.setAttribute('aria-label', roleKey === 'P' ? 'Presidente' : 'Lector');
+    if (isReaderName(value) && !canReaderRoleByName(value, roleKey)) {
+      inp.classList.add('skillbad');
+    }
+    inp.addEventListener('input', onReaderAssign);
+    return inp;
+  }
+
+  function renderReaders() {
+    const tbody = $('#readerBody');
+    if (!tbody) return;
+    tbody.innerHTML = '';
+    const mk = state.month.split('-').map(Number);
+    const head = $('#readerMonthHead');
+    if (head) head.textContent = MONTHS[mk[1] - 1].toUpperCase();
+    const map = readerAssignMonth();
+
+    readerDates().forEach(function (r) {
+      const tr = document.createElement('tr');
+
+      const th = document.createElement('th');
+      th.scope = 'row';
+      th.textContent = String(r.date.getDate());
+      tr.appendChild(th);
+
+      const rec = map[r.key] || { p: '', l: '' };
+      READER_ROLES.forEach(function (role) {
+        const td = document.createElement('td');
+        td.appendChild(buildReaderInput(role.field, r.key, rec[role.field] || ''));
+        tr.appendChild(td);
+      });
+
+      tbody.appendChild(tr);
+    });
+    renderReaderOptions();
+  }
+
+  function renderReaderRoster() {
+    const box = $('#readerList');
+    if (!box) return;
+    box.innerHTML = '';
+    state.readers.people.forEach(function (person, idx) {
+      const row = document.createElement('div');
+      row.className = 'prow rprow';
+      row.dataset.idx = String(idx);
+
+      const input = document.createElement('input');
+      input.className = 'pname';
+      input.type = 'text';
+      input.value = person.name;
+      input.placeholder = 'Nombre y apellido';
+      input.spellcheck = false;
+      input.setAttribute('aria-label', 'Nombre para presidentes y lectores');
+      row.appendChild(input);
+
+      const skills = document.createElement('div');
+      skills.className = 'skills';
+      READER_ROLES.forEach(function (role) {
+        const on = canReaderRole(person, role.key);
+        const b = document.createElement('button');
+        b.type = 'button';
+        b.className = 'sk' + (on ? ' on' : '');
+        b.dataset.rsk = role.key;
+        b.textContent = role.key;
+        b.title = role.label;
+        b.setAttribute('aria-pressed', String(on));
+        b.setAttribute('aria-label', role.label + ' de ' + (person.name || 'la persona'));
+        skills.appendChild(b);
+      });
+      row.appendChild(skills);
+
+      const del = document.createElement('button');
+      del.type = 'button';
+      del.className = 'del';
+      del.dataset.del = '1';
+      del.title = 'Quitar';
+      del.setAttribute('aria-label', 'Quitar ' + (person.name || 'nombre'));
+      del.textContent = '×';
+      row.appendChild(del);
+
+      box.appendChild(row);
+    });
+    const count = $('#readerCount');
+    if (count) count.textContent = String(state.readers.people.length);
+  }
+
+  function renderReaderWarnings() {
+    const box = $('#readerWarnings');
+    if (!box) return;
+    box.innerHTML = '';
+    const map = readerAssignMonth();
+    const issues = [];
+    let filled = 0;
+
+    readerDates().forEach(function (r) {
+      const rec = map[r.key] || { p: '', l: '' };
+      const p = (rec.p || '').trim();
+      const l = (rec.l || '').trim();
+      if (p) filled++;
+      if (l) filled++;
+      if (!p && !l) return;
+      // Un texto especial (Asamblea, Visita...) no necesita la otra casilla.
+      if ((p && !isReaderName(p)) || (l && !isReaderName(l))) return;
+      if (!p) issues.push('Falta el presidente del ' + r.date.getDate() + '.');
+      if (!l) issues.push('Falta el lector del ' + r.date.getDate() + '.');
+      if (p && !canReaderRoleByName(p, 'P')) {
+        issues.push(p + ' no tiene marcada Presidencia el ' + r.date.getDate() + '.');
+      }
+      if (l && !canReaderRoleByName(l, 'L')) {
+        issues.push(l + ' no tiene marcada Lectura el ' + r.date.getDate() + '.');
+      }
+      if (p && l && p === l) {
+        issues.push(p + ' está como presidente y lector el ' + r.date.getDate() + '.');
+      }
+    });
+
+    if (!issues.length || !filled) return;
+    const div = document.createElement('div');
+    div.className = 'warnbox';
+    const strong = document.createElement('strong');
+    strong.textContent = 'Revisar';
+    const ul = document.createElement('ul');
+    issues.slice(0, 8).forEach(function (t) {
+      const li = document.createElement('li');
+      li.textContent = t;
+      ul.appendChild(li);
+    });
+    div.appendChild(strong);
+    div.appendChild(ul);
+    box.appendChild(div);
+  }
+
   function renderHeader() {
     const title = monthTitle(state.month);
     $('#monthLabel').textContent = title;
@@ -1400,16 +1837,20 @@ details.help li{margin-bottom:4px}
 
   function render() {
     ensureMonth();
+    ensureReaders();
     renderHeader();
     renderSheet();
-    renderAvailability();
     renderRoster();
     renderWarnings();
+    renderReaders();
+    renderReaderRoster();
+    renderReaderWarnings();
     $('#ushersSel').value = String(state.ushers);
     $('#eldersChk').checked = !!state.eldersReplace;
     $('#pastChk').checked = !!state.showPast;
     renderDaySettings();
     renderStoreHint();
+    setTab(state.tab, false);
   }
 
   /* ============================================================
@@ -1441,20 +1882,6 @@ details.help li{margin-bottom:4px}
     sel.classList.toggle('empty', !sel.value);
     save();
     renderWarnings();
-  }
-
-  function onAvailabilityChange(ev) {
-    const inp = ev.target;
-    const mk = state.month;
-    const set = new Set(state.unavailable[mk] || []);
-    if (inp.checked) set.delete(inp.dataset.name);
-    else set.add(inp.dataset.name);
-    if (!maybeConfirmRegen()) { inp.checked = !inp.checked; return; }
-    state.unavailable[mk] = Array.from(set);
-    regenerateMonth(false);
-    save();
-    render();
-    toast('Mes regenerado');
   }
 
   function rosterIndex(el) {
@@ -1495,11 +1922,6 @@ details.help li{margin-bottom:4px}
               return n === oldName ? newName : n;
             });
           });
-        });
-      });
-      Object.keys(state.unavailable).forEach(function (mk) {
-        state.unavailable[mk] = (state.unavailable[mk] || []).map(function (n) {
-          return n === oldName ? newName : n;
         });
       });
     }
@@ -1556,11 +1978,6 @@ details.help li{margin-bottom:4px}
             });
           });
         });
-        Object.keys(state.unavailable).forEach(function (mk) {
-          state.unavailable[mk] = (state.unavailable[mk] || []).filter(function (n) {
-            return n !== person.name;
-          });
-        });
       }
       state.manual = {};
       save();
@@ -1582,6 +1999,177 @@ details.help li{margin-bottom:4px}
     }
   }
 
+  function setTab(tab, persist) {
+    state.tab = tab === 'readers' ? 'readers' : 'mech';
+    const mech = state.tab === 'mech';
+    const tm = $('#tabMech');
+    const tr = $('#tabReaders');
+    if (tm) tm.setAttribute('aria-selected', String(mech));
+    if (tr) tr.setAttribute('aria-selected', String(!mech));
+    const pm = $('#panelMech');
+    const pr = $('#panelReaders');
+    if (pm) pm.hidden = !mech;
+    if (pr) pr.hidden = mech;
+    document.querySelectorAll('.side [data-tab]').forEach(function (el) {
+      el.hidden = el.dataset.tab !== state.tab;
+    });
+    const tag = $('#heroTagline');
+    if (tag) {
+      tag.textContent = mech
+        ? 'Audio & Video · Micrófono · Plataforma · Acomodadores'
+        : 'Presidentes y lectores · Reunión de fin de semana';
+    }
+    const gb = $('#genBtn');
+    if (gb) gb.textContent = mech ? 'Generar mes' : 'Sugerir nombres';
+    if (persist) save();
+  }
+
+  function onReaderAssign(ev) {
+    const inp = ev.target;
+    const map = readerAssignMonth();
+    const key = inp.dataset.key;
+    if (!map[key] || typeof map[key] !== 'object') map[key] = { p: '', l: '' };
+    map[key][inp.dataset.field] = inp.value;
+    const roleKey = inp.dataset.field === 'p' ? 'P' : 'L';
+    const value = inp.value.trim();
+    inp.classList.toggle('skillbad', isReaderName(value) && !canReaderRoleByName(value, roleKey));
+    save();
+    renderReaderWarnings();
+  }
+
+  function readerIndex(el) {
+    const row = el.closest('.rprow');
+    if (!row) return -1;
+    const idx = Number(row.dataset.idx);
+    return Number.isFinite(idx) ? idx : -1;
+  }
+
+  function renameReaderAssignments(oldName, newName) {
+    if (!oldName) return;
+    Object.keys(state.readers.assign).forEach(function (mk) {
+      const map = state.readers.assign[mk];
+      Object.keys(map).forEach(function (k) {
+        const rec = map[k];
+        if (rec.p === oldName) rec.p = newName;
+        if (rec.l === oldName) rec.l = newName;
+      });
+    });
+  }
+
+  function clearReaderAssignments(name) {
+    if (!name) return;
+    Object.keys(state.readers.assign).forEach(function (mk) {
+      const map = state.readers.assign[mk];
+      Object.keys(map).forEach(function (k) {
+        const rec = map[k];
+        if (rec.p === name) rec.p = '';
+        if (rec.l === name) rec.l = '';
+      });
+    });
+  }
+
+  function clearReaderRoleAssignments(name, role) {
+    if (!name) return;
+    Object.keys(state.readers.assign).forEach(function (mk) {
+      const map = state.readers.assign[mk];
+      Object.keys(map).forEach(function (k) {
+        const rec = map[k];
+        if (role === 'P' && rec.p === name) rec.p = '';
+        if (role === 'L' && rec.l === name) rec.l = '';
+      });
+    });
+  }
+
+  function onReaderName(ev) {
+    const input = ev.target;
+    if (!input.classList || !input.classList.contains('pname')) return;
+    const idx = readerIndex(input);
+    if (idx < 0) return;
+    const person = state.readers.people[idx];
+    if (!person) return;
+    const oldName = person.name || '';
+    const newName = input.value.trim();
+
+    if (!newName) {
+      if (!oldName) { state.readers.people.splice(idx, 1); save(); render(); return; }
+      input.value = oldName;
+      return;
+    }
+    if (newName === oldName) { input.value = newName; return; }
+    if (state.readers.people.some(function (p, i) { return i !== idx && p.name === newName; })) {
+      window.alert('Ya hay un nombre con ese texto en esta lista.');
+      input.value = oldName;
+      return;
+    }
+
+    person.name = newName;
+    renameReaderAssignments(oldName, newName);
+    save();
+    render();
+    toast(oldName ? 'Nombre actualizado' : 'Nombre agregado');
+  }
+
+  function onReaderClick(ev) {
+    const sk = ev.target.closest('.sk');
+    if (sk && sk.dataset.rsk) {
+      const idx = readerIndex(sk);
+      if (idx < 0) return;
+      const person = state.readers.people[idx];
+      if (!person) return;
+      const role = sk.dataset.rsk;
+      const has = canReaderRole(person, role);
+      let skills = person.skills || '';
+      if (has) {
+        skills = skills.replace(role, '');
+        clearReaderRoleAssignments(person.name, role);
+      } else {
+        skills += role;
+      }
+      person.skills = normalizeReaderSkills(skills);
+      save();
+      render();
+      toast((has ? 'Se quitó ' : 'Se agregó ') + (role === 'P' ? 'Presidencia' : 'Lectura') +
+        (person.name ? ' a ' + person.name : ''));
+      return;
+    }
+
+    const del = ev.target.closest('.del');
+    if (!del) return;
+    const idx = readerIndex(del);
+    if (idx < 0) return;
+    const person = state.readers.people[idx];
+    const name = person ? person.name : '';
+    if (name && !window.confirm('¿Quitar a ' + name + ' de Presidentes y Lectores? Se borran sus asignaciones de este programa.')) return;
+    state.readers.people.splice(idx, 1);
+    clearReaderAssignments(name);
+    save();
+    render();
+  }
+
+  function suggestReaders() {
+    const pres = state.readers.people.filter(function (p) {
+      return p.name && p.name.trim() && canReaderRole(p, 'P');
+    });
+    const lec = state.readers.people.filter(function (p) {
+      return p.name && p.name.trim() && canReaderRole(p, 'L');
+    });
+    if (!pres.length && !lec.length) { toast('Marcá P o L en los nombres primero'); return; }
+    const map = readerAssignMonth();
+    readerDates().forEach(function (r, i) {
+      const rec = map[r.key] || (map[r.key] = { p: '', l: '' });
+      if ((rec.p || '').trim() || (rec.l || '').trim()) return;
+      if (pres.length) rec.p = pres[i % pres.length].name;
+      if (lec.length) {
+        let candidate = lec[i % lec.length].name;
+        if (candidate === rec.p && lec.length > 1) candidate = lec[(i + 1) % lec.length].name;
+        rec.l = candidate;
+      }
+    });
+    save();
+    render();
+    toast('Nombres sugeridos');
+  }
+
   function bindEvents() {
     initDaySettings();
     $('#prevBtn').addEventListener('click', function () { shiftMonth(-1); });
@@ -1594,12 +2182,16 @@ details.help li{margin-bottom:4px}
       render();
     });
     $('#genBtn').addEventListener('click', function () {
+      if (state.tab === 'readers') { suggestReaders(); return; }
       regenerateMonth(true);
       save();
       render();
       toast('Mes generado');
     });
-    $('#jpgBtn').addEventListener('click', function () { exportJPG(); });
+    $('#jpgBtn').addEventListener('click', function () {
+      if (state.tab === 'readers') exportReadersJPG();
+      else exportJPG();
+    });
     $('#congInput').addEventListener('input', function (ev) {
       state.congregation = ev.target.value;
       save();
@@ -1631,8 +2223,11 @@ details.help li{margin-bottom:4px}
     function applyDayChange(idx, field, value) {
       var md = state.meetingDays[idx];
       if (!md) return;
-      if (field === 'weekday') md.weekday = Number(value);
-      if (field === 'name') md.name = value;
+      if (field === 'weekday') {
+        var newWeekday = Number(value);
+        md.weekday = newWeekday;
+        md.name = WEEKDAYS[newWeekday];
+      }
       regenerateMonth(false);
       save();
       render();
@@ -1640,29 +2235,32 @@ details.help li{margin-bottom:4px}
     $('#day1Sel').addEventListener('change', function (ev) {
       applyDayChange(0, 'weekday', ev.target.value);
     });
-    $('#day1Name').addEventListener('change', function (ev) {
-      applyDayChange(0, 'name', ev.target.value);
-    });
     $('#day2Sel').addEventListener('change', function (ev) {
       applyDayChange(1, 'weekday', ev.target.value);
     });
-    $('#day2Name').addEventListener('change', function (ev) {
-      applyDayChange(1, 'name', ev.target.value);
-    });
     $('#rosterBody').addEventListener('change', onRosterName);
     $('#rosterBody').addEventListener('click', onRosterClick);
+    $('#tabMech').addEventListener('click', function () { setTab('mech', true); render(); });
+    $('#tabReaders').addEventListener('click', function () { setTab('readers', true); render(); });
+    $('#readerAdd').addEventListener('click', function () {
+      state.readers.people.push({ name: '', skills: 'PL' });
+      save();
+      renderReaderRoster();
+      const inputs = document.querySelectorAll('#readerList .pname');
+      const last = inputs[inputs.length - 1];
+      if (last) last.focus();
+    });
+    $('#readerList').addEventListener('change', onReaderName);
+    $('#readerList').addEventListener('click', onReaderClick);
     window.addEventListener('hashchange', maybeLoadFromLink);
     $('#backupBtn').addEventListener('click', exportBackup);
-    $('#sendAppBtn').addEventListener('click', exportApp);
-    $('#sendDataBtn').addEventListener('click', exportAppWithData);
     if (!ONLINE) {
-      ['#shareLinkBtn', '#shareLinkDataBtn'].forEach(function (sel) {
+      ['#shareLinkBtn'].forEach(function (sel) {
         const el = $(sel);
         if (el) el.style.display = 'none';
       });
     } else {
       $('#shareLinkBtn').addEventListener('click', shareLink);
-      $('#shareLinkDataBtn').addEventListener('click', shareLinkWithData);
     }
     $('#restoreBtn').addEventListener('click', function () { $('#restoreFile').click(); });
     $('#restoreFile').addEventListener('change', function (ev) {
@@ -1834,7 +2432,10 @@ details.help li{margin-bottom:4px}
 
       state.meetingDays.forEach(function (m) {
         const cy = y + ROW_H / 2;
-        const date = addDays(parseYMD(weekKey), m.offset);
+        const off = m.offset !== undefined
+          ? m.offset
+          : (m.weekday !== undefined ? weekdayOffset(m.weekday) : 0);
+        const date = addDays(parseYMD(weekKey), off);
 
         ctx.textAlign = 'left';
         ctx.fillStyle = '#111827';
@@ -1901,6 +2502,130 @@ details.help li{margin-bottom:4px}
       a.remove();
       setTimeout(function () { URL.revokeObjectURL(url); }, 4000);
       toast('JPG del mes descargado');
+    }, 'image/jpeg', 0.94);
+  }
+
+  function drawReaderCell(ctx, text, x, y, maxW, rowH, family, ink) {
+    const t = (text || '').trim();
+    if (!t) return;
+    const weight = isReaderName(t) ? '400' : '700';
+    const size = fitFont(ctx, t, maxW, 28, weight, family);
+    ctx.font = weight + ' ' + size + 'px ' + family;
+    ctx.fillStyle = ink;
+    ctx.textAlign = 'left';
+    ctx.fillText(t, x, y + rowH / 2 + 10);
+  }
+
+  /* Descarga el programa de Presidentes y Lectores con el formato del modelo. */
+  function exportReadersJPG() {
+    const dates = readerDates();
+    const map = readerAssignMonth();
+    const FAMILY = '"Segoe UI", system-ui, -apple-system, Arial, sans-serif';
+    const PURPLE = '#6c4e9b';
+    const LAVENDER = '#ede8f4';
+    const BORDER = '#d9d3e3';
+    const INK = '#1f1f1f';
+
+    const S = 2;
+    const W = 1014;
+    const TITLE_Y = 80;
+    const SUB_Y = 112;
+    const TABLE_TOP = 168;
+    const HEAD_H = 79;
+    const ROW_H = 96;
+    const FOOT = 30;
+    const COLS = [290, 355, 369];
+    const rows = Math.max(dates.length, 1);
+    const H = TABLE_TOP + HEAD_H + rows * ROW_H + FOOT;
+
+    const canvas = document.createElement('canvas');
+    canvas.width = W * S;
+    canvas.height = H * S;
+    const ctx = canvas.getContext('2d');
+    ctx.scale(S, S);
+    ctx.textBaseline = 'alphabetic';
+
+    ctx.fillStyle = '#ffffff';
+    ctx.fillRect(0, 0, W, H);
+
+    /* Título */
+    const title = 'PRESIDENTES Y LECTORES';
+    const tracking = 1.6;
+    const maxTitleW = W - 90;
+    let tSize = 72;
+    function titleWidth(sz) {
+      ctx.font = '800 ' + sz + 'px ' + FAMILY;
+      return ctx.measureText(title).width + tracking * (title.length - 1);
+    }
+    while (tSize > 30 && titleWidth(tSize) > maxTitleW) tSize -= 1;
+    ctx.font = '800 ' + tSize + 'px ' + FAMILY;
+    ctx.fillStyle = PURPLE;
+    drawTracked(ctx, title, W / 2, TITLE_Y, tracking, 'center');
+
+    ctx.textAlign = 'center';
+    ctx.fillStyle = PURPLE;
+    ctx.font = '700 21px ' + FAMILY;
+    ctx.fillText('Reunión de fin de semana', W / 2, SUB_Y);
+
+    /* Barra de encabezado */
+    ctx.fillStyle = PURPLE;
+    ctx.fillRect(0, TABLE_TOP, W, HEAD_H);
+    const x1 = COLS[0];
+    const x2 = COLS[0] + COLS[1];
+    ctx.fillStyle = '#ffffff';
+    ctx.font = '700 29px ' + FAMILY;
+    ctx.textAlign = 'left';
+    const mk = state.month.split('-').map(Number);
+    ctx.fillText(MONTHS[mk[1] - 1].toUpperCase(), 62, TABLE_TOP + 50);
+    ctx.fillText('PRESIDENTE', x1 + 10, TABLE_TOP + 50);
+    ctx.fillText('LECTOR', x2 + 8, TABLE_TOP + 50);
+
+    /* Filas */
+    dates.forEach(function (r, i) {
+      const y = TABLE_TOP + HEAD_H + i * ROW_H;
+
+      ctx.fillStyle = LAVENDER;
+      ctx.fillRect(0, y, x1, ROW_H);
+
+      ctx.fillStyle = INK;
+      ctx.font = '700 27px ' + FAMILY;
+      ctx.textAlign = 'center';
+      ctx.fillText(String(r.date.getDate()), x1 / 2, y + ROW_H / 2 + 10);
+
+      const rec = map[r.key] || { p: '', l: '' };
+      drawReaderCell(ctx, rec.p, x1 + 12, y, COLS[1] - 24, ROW_H, FAMILY, INK);
+      drawReaderCell(ctx, rec.l, x2 + 12, y, COLS[2] - 24, ROW_H, FAMILY, INK);
+
+      ctx.strokeStyle = BORDER;
+      ctx.lineWidth = 1;
+      ctx.beginPath();
+      ctx.moveTo(0, y + ROW_H - 0.5);
+      ctx.lineTo(W, y + ROW_H - 0.5);
+      ctx.stroke();
+    });
+
+    /* Líneas verticales */
+    ctx.strokeStyle = BORDER;
+    ctx.lineWidth = 1;
+    ctx.beginPath();
+    ctx.moveTo(x1 + 0.5, TABLE_TOP + HEAD_H);
+    ctx.lineTo(x1 + 0.5, H - FOOT);
+    ctx.moveTo(x2 + 0.5, TABLE_TOP + HEAD_H);
+    ctx.lineTo(x2 + 0.5, H - FOOT);
+    ctx.stroke();
+
+    const filename = 'presidentes-lectores-' + state.month + '.jpg';
+    canvas.toBlob(function (blob) {
+      if (!blob) { toast('No se pudo generar la imagen'); return; }
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement('a');
+      a.href = url;
+      a.download = filename;
+      document.body.appendChild(a);
+      a.click();
+      a.remove();
+      setTimeout(function () { URL.revokeObjectURL(url); }, 4000);
+      toast('JPG de Presidentes y Lectores descargado');
     }, 'image/jpeg', 0.94);
   }
 
