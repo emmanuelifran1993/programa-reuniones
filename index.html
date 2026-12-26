@@ -784,6 +784,7 @@ details.help li{margin-bottom:4px}
       String(d.getDate()).padStart(2, '0');
   }
   function addDays(d, n) {
+    if (!d || isNaN(d.getDate())) return new Date(NaN);
     const x = new Date(d.getFullYear(), d.getMonth(), d.getDate());
     x.setDate(x.getDate() + n);
     return x;
@@ -814,6 +815,7 @@ details.help li{margin-bottom:4px}
   }
   function weekRangeLabel(thuYMD) {
     const thu = parseYMD(thuYMD);
+    if (!thu || isNaN(thu.getDate())) return '--';
     const mon = addDays(thu, -3);
     const sun = addDays(thu, 3);
     if (mon.getMonth() === sun.getMonth()) {
@@ -835,6 +837,7 @@ details.help li{margin-bottom:4px}
     return list;
   }
   function longDate(d) {
+    if (!d || isNaN(d.getDate())) return '--';
     return d.getDate() + ' de ' + MONTHS[d.getMonth()];
   }
   function todayLabel() {
@@ -2808,7 +2811,7 @@ details.help li{margin-bottom:4px}
       ctx.fillStyle = INK;
       ctx.font = '700 27px ' + FAMILY;
       ctx.textAlign = 'center';
-      ctx.fillText(String(r.date.getDate()), x1 / 2, y + ROW_H / 2 + 10);
+      ctx.fillText(r.date && !isNaN(r.date.getDate()) ? String(r.date.getDate()) : '--', x1 / 2, y + ROW_H / 2 + 10);
 
       const rec = map[r.key] || { p: '', l: '' };
       drawReaderCell(ctx, rec.p, x1 + 12, y, COLS[1] - 24, ROW_H, FAMILY, INK);
