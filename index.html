@@ -659,7 +659,7 @@ details.help li{margin-bottom:4px}
             <li>Elegí el mes con ‹ › o con el selector de arriba.</li>
             <li>Agregá o quitá nombres en «Nombres para Presidentes y Lectores», y marcá P/L según lo que pueda hacer cada uno.</li>
             <li>El día de fin de semana se comparte con Tareas mecánicas.</li>
-            <li>Los cambios se guardan solos en este navegador.</li>
+            <li>Los cambios se guardan solos y se sincronizan en la nube.</li>
           </ul>
         </details>
       </section>
@@ -669,6 +669,8 @@ details.help li{margin-bottom:4px}
 <div class="toast" id="toast" role="status" aria-live="polite"></div>
 <datalist id="readerNamesP"></datalist>
 <datalist id="readerNamesL"></datalist>
+<script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-app-compat.js"></script>
+<script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore-compat.js"></script>
 <script>
 (function () {
   'use strict';
@@ -730,6 +732,38 @@ details.help li{margin-bottom:4px}
   // datos que ya están en el navegador se siguen leyendo al abrir el HTML nuevo.
   const STORE_TEST = STORE + ':test';
   const VERSION = 2;
+
+  /* ---------- Sincronización en la nube (Firebase Firestore) ----------
+     Los datos viven en el documento programas/default del proyecto
+     programa-reuniones-app. Estas claves son públicas: están pensadas para
+     ir en el navegador. Las reglas de Firestore limitan la escritura a ese
+     único documento. Si Firebase no carga, la app sigue guardando solo en
+     localStorage de este dispositivo. */
+  const FIREBASE_CONFIG = {
+    apiKey: 'AIzaSyApGotw8MSGsZqPW1gq8zJoEYYq_KDFf7w',
+    authDomain: 'programa-reuniones-app.firebaseapp.com',
+    projectId: 'programa-reuniones-app',
+    storageBucket: 'programa-reuniones-app.firebasestorage.app',
+    messagingSenderId: '1016706783562',
+    appId: '1:1016706783562:web:4928f93e3c12a4438a09b3'
+  };
+  const REMOTE_COLLECTION = 'programas';
+  const REMOTE_DOC_ID = 'default';
+  const META_KEY = STORE + ':sync';
+  const TAB_ID = Date.now().toString(36) + '-' + Math.random().toString(36).slice(2, 10);
+  let REMOTE_ENABLED = false;
+  let remoteDb = null;
+  let remoteDoc = null;
+  let remoteReady = false;
+  let remoteTimer = null;
+  let remoteWriteSeq = 0;
+  let localDirty = false;
+  let localDirtyAt = 0;
+  let lastRemoteJSON = '';
+  let pendingRemoteData = null;
+  let hadLocalData = false;
+  let remoteStatus = '';
+  let remoteStatusError = false;
   let storageOK = true;
   const TODAY = (function () {
     const n = new Date();
@@ -945,6 +979,7 @@ details.help li{margin-bottom:4px}
       const saved = JSON.parse(raw);
       if (!saved || typeof saved !== 'object') return;
       normalize(saved);
+      hadLocalData = true;
     } catch (e) { /* arranque limpio */ }
   }
   function save() {
@@ -954,11 +989,194 @@ details.help li{margin-bottom:4px}
     } catch (e) {
       storageOK = false;
     }
+    markLocalDirty();
+    scheduleRemoteSave();
+  }
+
+  /* ---------- Nube: leer, guardar y refrescar ---------- */
+
+  function initRemote() {
+    if (typeof firebase === 'undefined' || !firebase || !firebase.initializeApp) return;
+    try {
+      if (!firebase.apps.length) firebase.initializeApp(FIREBASE_CONFIG);
+      remoteDb = firebase.firestore();
+      remoteDoc = remoteDb.collection(REMOTE_COLLECTION).doc(REMOTE_DOC_ID);
+      REMOTE_ENABLED = true;
+    } catch (e) {
+      REMOTE_ENABLED = false;
+    }
+  }
+
+  function readMeta() {
+    try {
+      const m = JSON.parse(localStorage.getItem(META_KEY) || '{}');
+      return (m && typeof m === 'object') ? m : {};
+    } catch (e) { return {}; }
+  }
+
+  function writeMeta(meta) {
+    try { localStorage.setItem(META_KEY, JSON.stringify(meta)); } catch (e) {}
+  }
+
+  // Marca que hay cambios locales que todavía no confirmó la nube.
+  // Se guarda también en localStorage por si se cierra la pestaña sin conexión.
+  function markLocalDirty() {
+    localDirty = true;
+    localDirtyAt = Date.now();
+    const meta = readMeta();
+    meta.dirtyAt = localDirtyAt;
+    meta.tab = TAB_ID;
+    writeMeta(meta);
+  }
+
+  function setRemoteHint(text, isError) {
+    remoteStatus = text || '';
+    remoteStatusError = !!isError;
+    renderStoreHint();
+  }
+
+  async function pushRemote() {
+    if (!REMOTE_ENABLED || !remoteDoc || !remoteReady || !localDirty) return;
+    const dirtyAt = localDirtyAt;
+    const seq = ++remoteWriteSeq;
+    try {
+      const payload = JSON.parse(JSON.stringify(state));
+      await remoteDoc.set({
+        data: payload,
+        updatedAt: firebase.firestore.FieldValue.serverTimestamp()
+      });
+      if (seq === remoteWriteSeq && localDirtyAt === dirtyAt) {
+        localDirty = false;
+        localDirtyAt = 0;
+        lastRemoteJSON = JSON.stringify(payload);
+        const m = readMeta();
+        if (m.tab === TAB_ID && m.dirtyAt === dirtyAt) {
+          delete m.dirtyAt;
+          delete m.tab;
+          writeMeta(m);
+        }
+        setRemoteHint('Guardado en la nube.', false);
+      }
+    } catch (e) {
+      if (seq === remoteWriteSeq) {
+        setRemoteHint('No se pudo guardar en la nube; queda guardado en este dispositivo.', true);
+      }
+    }
+  }
+
+  function scheduleRemoteSave(delay) {
+    if (!REMOTE_ENABLED) return;
+    clearTimeout(remoteTimer);
+    remoteTimer = setTimeout(pushRemote, typeof delay === 'number' ? delay : 700);
+  }
+
+  function isEditingField() {
+    const el = document.activeElement;
+    if (!el) return false;
+    const tag = el.tagName;
+    return tag === 'INPUT' || tag === 'TEXTAREA' || tag === 'SELECT' || el.isContentEditable;
+  }
+
+  function applyRemoteNow(data) {
+    if (!data || typeof data !== 'object' || !Object.keys(data).length) return;
+    const json = JSON.stringify(data);
+    if (json === lastRemoteJSON) return;
+    lastRemoteJSON = json;
+    const viewMonth = state.month;
+    const viewTab = state.tab;
+    normalize(JSON.parse(JSON.stringify(data)));
+    // El mes y la pestaña que cada uno está mirando son locales: no saltan
+    // a los demás dispositivos cuando llega un cambio de la nube.
+    if (/^\d{4}-\d{2}$/.test(viewMonth)) state.month = viewMonth;
+    if (viewTab === 'readers' || viewTab === 'mech') state.tab = viewTab;
+    try { localStorage.setItem(STORE, JSON.stringify(state)); } catch (e) {}
+    render();
+    setRemoteHint('Actualizado desde la nube.', false);
+  }
+
+  function flushPendingRemote() {
+    if (!pendingRemoteData) return;
+    if (isEditingField()) return;
+    // Si mientras tanto hubo cambios locales sin subir, esos mandan.
+    if (localDirty) { pendingRemoteData = null; return; }
+    const data = pendingRemoteData;
+    pendingRemoteData = null;
+    applyRemoteNow(data);
+  }
+
+  function startRemoteSync() {
+    if (!REMOTE_ENABLED || !remoteDoc) { renderStoreHint(); return; }
+    if (!localDirty) {
+      const savedMeta = readMeta();
+      if (savedMeta && savedMeta.dirtyAt) {
+        localDirty = true;
+        localDirtyAt = savedMeta.dirtyAt;
+      }
+    }
+    setRemoteHint('Conectando con la nube…', false);
+
+    remoteDoc.onSnapshot(function (snap) {
+      // Ignorar el eco de nuestras propias escrituras pendientes.
+      if (snap.metadata && snap.metadata.hasPendingWrites) return;
+
+      if (!snap.exists) {
+        remoteReady = true;
+        if (hadLocalData || localDirty) {
+          if (!localDirty) markLocalDirty();
+          setRemoteHint('Creando la copia en la nube…', false);
+          scheduleRemoteSave(0);
+        } else {
+          setRemoteHint('Conectado. Aún no hay datos guardados en la nube.', false);
+        }
+        return;
+      }
+
+      const docData = snap.data() || {};
+      const remoteState = docData.data;
+      remoteReady = true;
+      if (!remoteState || typeof remoteState !== 'object' || !Object.keys(remoteState).length) {
+        if (hadLocalData || localDirty) {
+          if (!localDirty) markLocalDirty();
+          scheduleRemoteSave(0);
+        }
+        return;
+      }
+
+      // Si hay cambios locales sin subir, se conservan y se suben; si no, manda la nube.
+      if (localDirty) {
+        scheduleRemoteSave(0);
+        return;
+      }
+      if (isEditingField()) {
+        pendingRemoteData = remoteState;
+        setRemoteHint('Hay cambios nuevos en la nube; se aplicarán al salir del campo.', false);
+        return;
+      }
+      applyRemoteNow(remoteState);
+    }, function (err) {
+      setRemoteHint('Sin conexión con la nube; trabajando en este dispositivo.', true);
+    });
+
+    document.addEventListener('focusout', function () {
+      setTimeout(flushPendingRemote, 60);
+    });
+    window.addEventListener('offline', function () {
+      setRemoteHint('Sin conexión; los cambios se subirán cuando vuelva internet.', true);
+    });
+    window.addEventListener('online', function () {
+      setRemoteHint('Reconectando con la nube…', false);
+    });
   }
 
   function renderStoreHint() {
     const el = $('#storeHint');
     if (!el) return;
+    if (REMOTE_ENABLED) {
+      el.textContent = 'Los cambios se guardan en la nube y los ven todos los que tengan el link.' +
+        (remoteStatus ? ' ' + remoteStatus : '');
+      el.style.color = remoteStatusError ? '#9a3412' : '';
+      return;
+    }
     if (storageOK) {
       el.textContent = 'Los cambios se guardan solo en este navegador y dispositivo. ' +
         'Para pasar todo a otro equipo usá «Guardar copia» y después «Restaurar copia».';
@@ -2634,10 +2852,12 @@ details.help li{margin-bottom:4px}
      ============================================================ */
 
   load();
+  initRemote();
   ensureMonth();
   bindEvents();
   render();
   maybeLoadFromLink();
+  startRemoteSync();
 })();
 </script>
 </body>
