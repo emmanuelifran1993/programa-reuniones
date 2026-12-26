@@ -2186,7 +2186,18 @@ details.help li{margin-bottom:4px}
     const meeting = sel.dataset.meeting;
     const index = Number(sel.dataset.index);
     if (!sched || !sched[meeting] || !sched[meeting][role]) return;
-    sched[meeting][role][index] = sel.value;
+    const newName = sel.value;
+    const m = state.meetingDays.find(function (d) { return d.key === meeting; });
+    const off = m && m.offset !== undefined ? m.offset : (m && m.weekday !== undefined ? weekdayOffset(m.weekday) : 0);
+    const date = addDays(parseYMD(sel.dataset.week), off);
+    const check = canAssign(newName, role, date);
+    if (!check.ok) {
+      sel.value = sched[meeting][role][index] || '';
+      sel.classList.toggle('empty', !sel.value);
+      toast(check.msg);
+      return;
+    }
+    sched[meeting][role][index] = newName;
     state.manual[sel.dataset.week] = true;
     sel.classList.toggle('empty', !sel.value);
     save();
@@ -2338,9 +2349,24 @@ details.help li{margin-bottom:4px}
     const map = readerAssignMonth();
     const key = inp.dataset.key;
     if (!map[key] || typeof map[key] !== 'object') map[key] = { p: '', l: '' };
-    map[key][inp.dataset.field] = inp.value;
+    const newValue = inp.value;
     const roleKey = inp.dataset.field === 'p' ? 'P' : 'L';
-    const value = inp.value.trim();
+    const value = newValue.trim();
+
+    if (value) {
+      const rDate = readerDateForKey(key);
+      if (rDate) {
+        const check = canAssign(value, roleKey, rDate);
+        if (!check.ok) {
+          inp.value = map[key][inp.dataset.field] || '';
+          toast(check.msg);
+          renderReaderWarnings();
+          return;
+        }
+      }
+    }
+
+    map[key][inp.dataset.field] = newValue;
     inp.classList.toggle('skillbad', isReaderName(value) && !canReaderRoleByName(value, roleKey));
     save();
     renderReaderWarnings();
@@ -2537,6 +2563,72 @@ details.help li{margin-bottom:4px}
     }
 
     return choose(false) || choose(true);
+  }
+
+  // Fecha del fin de semana correspondiente a una clave de semana (jueves).
+  function readerDateForKey(key) {
+    const wd = Number.isFinite(weekendDay().weekday) ? weekendDay().weekday : 0;
+    return addDays(parseYMD(key), weekdayOffset(wd));
+  }
+
+  // Roles que ya tiene una persona en una fecha dada (tareas mecánicas +
+  // presidente/lector si es fin de semana). Devuelve mapa nombre -> ['P','M',...]
+  function dayAssignmentsFor(date) {
+    const y = ymd(date);
+    const out = {};
+    Object.keys(state.weeks || {}).forEach(function (weekKey) {
+      const sched = state.weeks[weekKey];
+      if (!sched) return;
+      const thu = parseYMD(weekKey);
+      state.meetingDays.forEach(function (m) {
+        const off = m.offset !== undefined ? m.offset : weekdayOffset(m.weekday);
+        const d = addDays(thu, off);
+        if (ymd(d) !== y) return;
+        ROLES.forEach(function (role) {
+          (sched[m.key][role.key] || []).forEach(function (name) {
+            if (!name) return;
+            if (!out[name]) out[name] = [];
+            if (out[name].indexOf(role.key) === -1) out[name].push(role.key);
+          });
+        });
+      });
+    });
+    // Presidente / lector del fin de semana
+    const wd = Number.isFinite(weekendDay().weekday) ? weekendDay().weekday : 0;
+    if (date.getDay() === wd) {
+      const map = readerAssignMonth();
+      const key = ymd(thursdayOf(date));
+      const rec = map[key];
+      if (rec) {
+        if (rec.p) { if (!out[rec.p]) out[rec.p] = []; if (out[rec.p].indexOf('P') === -1) out[rec.p].push('P'); }
+        if (rec.l) { if (!out[rec.l]) out[rec.l] = []; if (out[rec.l].indexOf('L') === -1) out[rec.l].push('L'); }
+      }
+    }
+    return out;
+  }
+
+  // ¿Puede `name` ocupar `roleKey` en `fecha`?
+  // Reglas:
+  //   - Nunca lector + micrófono (ni al revés).
+  //   - Doble tarea el mismo día no permitida, excepto presidente + micrófono
+  //     del fin de semana.
+  // Devuelve { ok: true } o { ok: false, msg: '...' }.
+  function canAssign(name, roleKey, date) {
+    if (!name) return { ok: true };
+    const roles = (dayAssignmentsFor(date)[name] || []);
+    if (roles.indexOf(roleKey) !== -1) return { ok: true }; // ya tiene ese mismo rol
+    if (roles.length === 0) return { ok: true };
+    const wd = Number.isFinite(weekendDay().weekday) ? weekendDay().weekday : 0;
+    const isWeekend = date.getDay() === wd;
+    // Lector + micrófono nunca
+    if ((roleKey === 'L' && roles.indexOf('M') !== -1) ||
+        (roleKey === 'M' && roles.indexOf('L') !== -1)) {
+      return { ok: false, msg: 'No puede tener micrófono y lectura el mismo día.' };
+    }
+    // Presidente + micrófono del fin de semana es la única excepción permitida
+    if (isWeekend && roleKey === 'M' && roles.indexOf('P') !== -1) return { ok: true };
+    if (isWeekend && roleKey === 'P' && roles.indexOf('M') !== -1) return { ok: true };
+    return { ok: false, msg: 'Ya tiene otra tarea ese día.' };
   }
 
   // Rota usando todos los nombres antes de repetir: primero los que menos
