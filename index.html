@@ -79,6 +79,11 @@ body{
 .btn.primary:hover{background:var(--navy-2)}
 .btn.ghost{background:#fff;border:1px solid var(--line);color:var(--ink-2)}
 .btn.ghost:hover{background:#f7f8fa}
+.btn.auto{
+  background:#c62828;color:#fff;letter-spacing:.04em;
+  box-shadow:0 10px 20px -14px rgba(198,40,40,.9);
+}
+.btn.auto:hover{background:#a91f1f}
 .btn.tiny{padding:7px 11px;font-size:11.5px;border-radius:8px}
 .btn.wsp{
   background:#1faa59;color:#fff;
@@ -394,6 +399,54 @@ details.help li{margin-bottom:4px}
 }
 .toast.show{opacity:1;transform:translate(-50%,0)}
 
+/* ---------- Modal de descarga ---------- */
+.modal-overlay{
+  position:fixed;inset:0;z-index:70;background:rgba(15,23,42,.45);
+  display:flex;align-items:center;justify-content:center;padding:18px;
+}
+.modal-card{
+  position:relative;width:min(560px,100%);max-height:calc(100vh - 36px);overflow:auto;
+  background:#fff;border-radius:18px;padding:22px 22px 18px;
+  box-shadow:0 30px 70px -20px rgba(15,23,42,.6);
+}
+.modal-card h3{margin:0 0 5px;padding-right:28px;font-size:18px;font-weight:700;color:#0b1f3a;letter-spacing:-.01em}
+.modal-x{
+  position:absolute;top:10px;right:12px;width:32px;height:32px;border:0;border-radius:8px;
+  background:transparent;color:var(--muted);font-size:22px;line-height:1;cursor:pointer;
+}
+.modal-x:hover{background:#f3f5f9;color:var(--ink)}
+.modal-sub{margin:0 0 16px;font-size:12.5px;line-height:1.45;color:var(--muted)}
+.rjm-group{margin-bottom:14px}
+.rjm-label{
+  display:block;margin-bottom:7px;font-size:10.5px;font-weight:700;
+  letter-spacing:.1em;text-transform:uppercase;color:var(--muted);
+}
+.rjm-counts{display:flex;gap:8px;flex-wrap:wrap}
+.rjm-count{
+  flex:1 1 90px;padding:10px 12px;border:1px solid var(--line);border-radius:10px;
+  background:#fff;color:var(--ink-2);font:600 13px/1 inherit;cursor:pointer;transition:.15s;
+}
+.rjm-count:hover{border-color:#c9d4e2;background:#f8fafc}
+.rjm-count.on{
+  background:#6c4e9b;border-color:#6c4e9b;color:#fff;
+  box-shadow:0 8px 18px -12px rgba(108,78,155,.9);
+}
+.rjm-months{display:flex;flex-wrap:wrap;gap:6px;max-height:190px;overflow:auto;padding:2px}
+.rjm-month{
+  display:inline-flex;align-items:center;gap:6px;padding:7px 11px;
+  border:1px solid var(--line);border-radius:999px;background:#fff;
+  color:var(--ink-2);font:600 12px/1 inherit;cursor:pointer;transition:.13s;
+}
+.rjm-month:hover{border-color:#c9b8e2;background:#faf8fd}
+.rjm-month.on{background:#ede8f4;border-color:#b9a6d6;color:#4b2e7a}
+.rjm-month .dot{width:6px;height:6px;border-radius:50%;background:#16a34a;flex:0 0 auto}
+.rjm-month.empty{color:#8b97a8;font-weight:500}
+.rjm-note{margin:0 0 16px;min-height:17px;font-size:11.5px;line-height:1.45;color:var(--muted)}
+.rjm-note.warn{color:#9a3412}
+.modal-actions{display:flex;justify-content:flex-end;gap:8px;flex-wrap:wrap}
+.modal-actions .btn{padding:10px 15px;font-size:13px}
+.modal-actions .btn:disabled{opacity:.45;cursor:not-allowed}
+
 @media (max-width:560px){
   .page{padding:18px 14px 44px}
   .hero h1{font-size:23px}
@@ -416,6 +469,8 @@ details.help li{margin-bottom:4px}
   .rtable tbody th{padding:14px 4px;font-size:14px}
   .rtable tbody td{padding:5px 7px}
   .rname-input{font-size:13px;padding:4px 5px;margin-left:-5px}
+  .modal-card{padding:18px 16px 14px}
+  .rjm-count{flex:1 1 70px}
 }
 </style>
 </head>
@@ -437,7 +492,7 @@ details.help li{margin-bottom:4px}
         <button class="iconbtn" id="nextBtn" type="button" title="Mes siguiente" aria-label="Mes siguiente">&#8250;</button>
       </div>
       <div class="hero-actions">
-        <button class="btn ghost" id="genBtn" type="button">Generar mes</button>
+        <button class="btn auto" id="genBtn" type="button">AUTOMATIZAR</button>
         <button class="btn primary" id="jpgBtn" type="button">Descargar JPG</button>
       </div>
     </div>
@@ -633,8 +688,8 @@ details.help li{margin-bottom:4px}
           <ul>
             <li>Elegí el mes con ‹ › o con el selector.</li>
             <li>Tocá cualquier nombre para cambiarlo.</li>
-            <li>«Generar mes» propone otra combinación.</li>
-            <li>Al abrirlo por primera vez, el mes viene sin asignaciones (solo los nombres): tocá «Generar mes» o elegí cada puesto a mano.</li>
+            <li>«AUTOMATIZAR» rota los nombres entre las semanas y los meses, y cada vez que lo tocás propone otra combinación.</li>
+            <li>Al abrirlo por primera vez, el mes viene sin asignaciones (solo los nombres): tocá «AUTOMATIZAR» o elegí cada puesto a mano.</li>
             <li>«Descargar JPG» guarda todo el mes en una sola imagen.</li>
             <li>En «Hermanos y ancianos» podés agregar, renombrar o quitar personas.</li>
             <li>Para compartir el programa, usá «Compartir y respaldar».</li>
@@ -649,9 +704,9 @@ details.help li{margin-bottom:4px}
           <li>En la lista de nombres, marcá <b>P</b> si puede presidir y <b>L</b> si puede leer.</li>
           <li>Las sugerencias de cada casilla muestran solo a quienes tienen marcado ese papel.</li>
           <li>Tocá cada casilla para elegir un nombre o escribir otro texto.</li>
-          <li>Los textos que no están en la lista (por ejemplo «Asamblea Regional») salen en negrita en el JPG.</li>
-          <li>«Sugerir nombres» completa solo las filas que están vacías.</li>
-          <li>«Descargar JPG» genera la imagen de este programa.</li>
+          <li>Los textos que no están en la lista (por ejemplo «Asamblea Regional») salen en negrita en el JPG y «AUTOMATIZAR» no los borra.</li>
+          <li>«AUTOMATIZAR» reparte los nombres rotando entre los meses: primero usa a quienes menos participaron y, cuando ya pasaron todos, vuelve a empezar. Cada vez que lo tocás cambia la combinación. En una misma reunión, quien preside no es el lector.</li>
+          <li>«Descargar JPG» te pregunta si querés 1, 2 o 3 meses en una misma imagen y te deja elegir los meses (el actual y los posteriores).</li>
         </ul>
         <details class="help">
           <summary>Cómo usar</summary>
@@ -664,6 +719,30 @@ details.help li{margin-bottom:4px}
         </details>
       </section>
     </aside>
+  </div>
+</div>
+<div class="modal-overlay" id="readerJpgModal" hidden>
+  <div class="modal-card" role="dialog" aria-modal="true" aria-labelledby="rjmTitle">
+    <button class="modal-x" id="rjmClose" type="button" aria-label="Cerrar">×</button>
+    <h3 id="rjmTitle">Descargar Presidentes y Lectores</h3>
+    <p class="modal-sub">Elegí cuántos meses querés en una misma imagen y qué meses incluir.</p>
+    <div class="rjm-group">
+      <span class="rjm-label">Meses en la imagen</span>
+      <div class="rjm-counts" id="rjmCounts" role="group" aria-label="Cantidad de meses">
+        <button class="rjm-count on" type="button" data-count="1" aria-pressed="true">1 mes</button>
+        <button class="rjm-count" type="button" data-count="2" aria-pressed="false">2 meses</button>
+        <button class="rjm-count" type="button" data-count="3" aria-pressed="false">3 meses</button>
+      </div>
+    </div>
+    <div class="rjm-group">
+      <span class="rjm-label">Meses a incluir</span>
+      <div class="rjm-months" id="rjmMonths" role="group" aria-label="Meses a incluir"></div>
+    </div>
+    <p class="rjm-note" id="rjmNote"></p>
+    <div class="modal-actions">
+      <button class="btn ghost" id="rjmCancel" type="button">Cancelar</button>
+      <button class="btn primary" id="rjmOk" type="button">Descargar JPG</button>
+    </div>
   </div>
 </div>
 <div class="toast" id="toast" role="status" aria-live="polite"></div>
@@ -852,8 +931,9 @@ details.help li{margin-bottom:4px}
            days[1] || days[0] || { key: 'sat', name: 'Domingo', weekday: 0 };
   }
 
-  function datesForWeekdayInMonth(weekday) {
-    const p = state.month.split('-').map(Number);
+  function datesForWeekdayInMonth(weekday, mkArg) {
+    const mk = mkArg || state.month;
+    const p = mk.split('-').map(Number);
     const last = new Date(p[0], p[1], 0).getDate();
     const wd = Number(weekday);
     const out = [];
@@ -864,13 +944,16 @@ details.help li{margin-bottom:4px}
     return out;
   }
 
-  // Fechas del mes que caen en el día de fin de semana. La clave es el jueves
+  // Fechas de un mes que caen en el día de fin de semana. La clave es el jueves
   // de esa semana, así la asignación sigue a la semana si cambia el día.
-  function readerDates() {
+  function readerDatesForMonth(mk) {
     const wd = Number.isFinite(weekendDay().weekday) ? weekendDay().weekday : 0;
-    return datesForWeekdayInMonth(wd).map(function (dt) {
+    return datesForWeekdayInMonth(wd, mk).map(function (dt) {
       return { date: dt, key: ymd(thursdayOf(dt)) };
     });
+  }
+  function readerDates() {
+    return readerDatesForMonth(state.month);
   }
 
   const READER_ROLES = [
@@ -916,7 +999,8 @@ details.help li{margin-bottom:4px}
       meetingDays: DEFAULT_MEETING_DAYS.map(function (d) { return Object.assign({}, d); }),
       readers: {
         people: DEFAULT_READER_PEOPLE.map(function (p) { return Object.assign({}, p); }),
-        assign: {}
+        assign: {},
+        seed: 0
       },
       tab: 'mech'
     };
@@ -962,7 +1046,8 @@ details.help li{margin-bottom:4px}
     }
     state.readers = {
       people: readerPeople,
-      assign: (rd.assign && typeof rd.assign === 'object') ? rd.assign : {}
+      assign: (rd.assign && typeof rd.assign === 'object') ? rd.assign : {},
+      seed: Number(rd.seed) || 0
     };
     state.tab = state.tab === 'readers' ? 'readers' : 'mech';
     if (!/^\d{4}-\d{2}$/.test(state.month)) state.month = monthKeyOf(TODAY);
@@ -1275,10 +1360,13 @@ details.help li{margin-bottom:4px}
     const clone = document.documentElement.cloneNode(true);
 
     ['#schedBody', '#rosterBody', '#warnings',
-     '#readerBody', '#readerList', '#readerWarnings', '#readerNamesP', '#readerNamesL'].forEach(function (sel) {
+     '#readerBody', '#readerList', '#readerWarnings', '#readerNamesP', '#readerNamesL',
+     '#rjmMonths', '#rjmNote'].forEach(function (sel) {
       const el = clone.querySelector(sel);
       if (el) el.innerHTML = '';
     });
+    const clModal = clone.querySelector('#readerJpgModal');
+    if (clModal) clModal.hidden = true;
     [['#monthLabel', '—'], ['#posterMonth', '—'], ['#stamp', ''], ['#peopleCount', '0'],
      ['#readerCount', '0'], ['#readerMonthHead', '—'], ['#storeHint', ''], ['#toast', '']].forEach(function (pair) {
       const el = clone.querySelector(pair[0]);
@@ -2241,7 +2329,7 @@ details.help li{margin-bottom:4px}
         : 'Presidentes y lectores · Reunión de fin de semana';
     }
     const gb = $('#genBtn');
-    if (gb) gb.textContent = mech ? 'Generar mes' : 'Sugerir nombres';
+    if (gb) gb.textContent = 'AUTOMATIZAR';
     if (persist) save();
   }
 
@@ -2367,28 +2455,173 @@ details.help li{margin-bottom:4px}
     render();
   }
 
-  function suggestReaders() {
-    const pres = state.readers.people.filter(function (p) {
-      return p.name && p.name.trim() && canReaderRole(p, 'P');
+  /* ---------- Automatización de Presidentes y Lectores ---------- */
+
+  // Nombres habilitados para un papel (P = presidir, L = leer), sin repetidos.
+  function readerPool(roleKey) {
+    const seen = new Set();
+    const out = [];
+    state.readers.people.forEach(function (p) {
+      const name = p && p.name ? p.name.trim() : '';
+      if (!name || !canReaderRole(p, roleKey) || seen.has(name)) return;
+      seen.add(name);
+      out.push({ name: name });
     });
-    const lec = state.readers.people.filter(function (p) {
-      return p.name && p.name.trim() && canReaderRole(p, 'L');
+    return out;
+  }
+
+  // Cuántas veces se usó cada nombre en ese papel y en qué mes fue la última
+  // vez, mirando todos los meses menos el que se está generando.
+  function readerHistory(field, excludeMonth) {
+    const counts = new Map();
+    const last = new Map();
+    const months = Object.keys(state.readers.assign || {}).filter(function (mk) {
+      return mk !== excludeMonth;
+    }).sort();
+    months.forEach(function (mk) {
+      const map = state.readers.assign[mk];
+      if (!map || typeof map !== 'object') return;
+      Object.keys(map).forEach(function (k) {
+        const rec = map[k];
+        if (!rec || typeof rec !== 'object') return;
+        const name = String(rec[field] || '').trim();
+        if (!name) return;
+        counts.set(name, (counts.get(name) || 0) + 1);
+        last.set(name, mk);
+      });
     });
-    if (!pres.length && !lec.length) { toast('Marcá P o L en los nombres primero'); return; }
+    return { counts: counts, last: last };
+  }
+
+  // Desempate pseudoaleatorio pero estable para una misma semilla: cambia con
+  // cada pulsación de AUTOMATIZAR, así siempre propone otra combinación.
+  function readerTieRank(name, seed) {
+    let h = 2166136261 >>> 0;
+    const s = String(seed) + '|' + name;
+    for (let i = 0; i < s.length; i++) {
+      h ^= s.charCodeAt(i);
+      h = Math.imul(h, 16777619) >>> 0;
+    }
+    return h >>> 0;
+  }
+
+  // Elige primero a quien no se usó todavía este mes; después a quien menos
+  // participó en ese papel; a igual cantidad, a quien hace más meses que no
+  // está en ese papel; por último, el orden que da la semilla.
+  function pickReaderName(pool, counts, lastUsed, usedMonth, seed, forbidden) {
+    if (!pool.length) return '';
+
+    function choose(allowUsed) {
+      let best = '';
+      let bestCount = Infinity;
+      let bestLast = '';
+      let bestRank = Infinity;
+      for (let i = 0; i < pool.length; i++) {
+        const name = pool[i].name;
+        if (forbidden && name === forbidden) continue;
+        if (!allowUsed && usedMonth.has(name)) continue;
+        const count = counts.get(name) || 0;
+        const last = lastUsed.get(name) || '';
+        const rank = readerTieRank(name, seed);
+        if (!best ||
+            count < bestCount ||
+            (count === bestCount && last < bestLast) ||
+            (count === bestCount && last === bestLast && rank < bestRank)) {
+          best = name;
+          bestCount = count;
+          bestLast = last;
+          bestRank = rank;
+        }
+      }
+      return best;
+    }
+
+    return choose(false) || choose(true);
+  }
+
+  // Rota usando todos los nombres antes de repetir: primero los que menos
+  // participaron en los otros meses y, a igualdad, desempata la semilla (que
+  // cambia en cada pulsación de AUTOMATIZAR) y la posición rotada.
+  function automateReaders() {
+    const presPool = readerPool('P');
+    const lecPool = readerPool('L');
+    if (!presPool.length && !lecPool.length) {
+      toast('Marcá P o L en los nombres primero');
+      return;
+    }
     const map = readerAssignMonth();
-    readerDates().forEach(function (r, i) {
-      const rec = map[r.key] || (map[r.key] = { p: '', l: '' });
-      if ((rec.p || '').trim() || (rec.l || '').trim()) return;
-      if (pres.length) rec.p = pres[i % pres.length].name;
-      if (lec.length) {
-        let candidate = lec[i % lec.length].name;
-        if (candidate === rec.p && lec.length > 1) candidate = lec[(i + 1) % lec.length].name;
-        rec.l = candidate;
+    const dates = readerDates();
+
+    // Las filas con un texto que no es de la lista (Asamblea, Visita...) se
+    // conservan tal cual; las demás se vuelven a repartir.
+    const preserved = {};
+    dates.forEach(function (r) {
+      const rec = map[r.key];
+      if (!rec || typeof rec !== 'object') return;
+      const p = String(rec.p || '').trim();
+      const l = String(rec.l || '').trim();
+      if ((p && !isReaderName(p)) || (l && !isReaderName(l))) {
+        preserved[r.key] = { p: rec.p || '', l: rec.l || '' };
       }
     });
+
+    const histP = readerHistory('p', state.month);
+    const histL = readerHistory('l', state.month);
+    // Nombres que ya aparecen este mes en cualquiera de los dos papeles: así,
+    // mientras alcancen los nombres, nadie repite ni hace los dos papeles.
+    const usedMonth = new Set();
+
+    state.readers.seed = (Number(state.readers.seed) || 0) + 1;
+    const seed = state.readers.seed;
+
+    Object.keys(preserved).forEach(function (k) {
+      const p = String(preserved[k].p || '').trim();
+      const l = String(preserved[k].l || '').trim();
+      if (presPool.some(function (x) { return x.name === p; })) {
+        histP.counts.set(p, (histP.counts.get(p) || 0) + 1);
+        usedMonth.add(p);
+      }
+      if (lecPool.some(function (x) { return x.name === l; })) {
+        histL.counts.set(l, (histL.counts.get(l) || 0) + 1);
+        usedMonth.add(l);
+      }
+    });
+
+    const onlyL = lecPool.length === 1 ? lecPool[0].name : '';
+    dates.forEach(function (r) {
+      if (preserved[r.key]) {
+        map[r.key] = { p: preserved[r.key].p, l: preserved[r.key].l };
+        return;
+      }
+      let pName = '';
+      let lName = '';
+      if (onlyL) {
+        // Si hay una sola persona que puede leer, se evita ponerla a presidir
+        // cuando hay otra disponible.
+        pName = pickReaderName(presPool, histP.counts, histP.last, usedMonth, seed, onlyL) ||
+                pickReaderName(presPool, histP.counts, histP.last, usedMonth, seed, '');
+        if (pName) usedMonth.add(pName);
+        lName = (pName === onlyL) ? '' : onlyL;
+      } else {
+        pName = pickReaderName(presPool, histP.counts, histP.last, usedMonth, seed, '');
+        if (pName) usedMonth.add(pName);
+        lName = pickReaderName(lecPool, histL.counts, histL.last, usedMonth, seed, pName);
+      }
+      if (pName) histP.counts.set(pName, (histP.counts.get(pName) || 0) + 1);
+      if (lName) {
+        histL.counts.set(lName, (histL.counts.get(lName) || 0) + 1);
+        usedMonth.add(lName);
+      }
+      map[r.key] = { p: pName, l: lName };
+    });
+
     save();
     render();
-    toast('Nombres sugeridos');
+    const any = dates.some(function (r) {
+      const rec = map[r.key];
+      return !!(rec && ((rec.p || '').trim() || (rec.l || '').trim()));
+    });
+    toast(any ? 'Presidentes y lectores automatizados' : 'No hay nombres disponibles');
   }
 
   function bindEvents() {
@@ -2403,15 +2636,47 @@ details.help li{margin-bottom:4px}
       render();
     });
     $('#genBtn').addEventListener('click', function () {
-      if (state.tab === 'readers') { suggestReaders(); return; }
+      if (state.tab === 'readers') { automateReaders(); return; }
       regenerateMonth(true);
       save();
       render();
       toast('Mes generado');
     });
     $('#jpgBtn').addEventListener('click', function () {
-      if (state.tab === 'readers') exportReadersJPG();
+      if (state.tab === 'readers') openReaderJpgModal();
       else exportJPG();
+    });
+    $('#rjmCounts').addEventListener('click', function (ev) {
+      const btn = ev.target.closest('.rjm-count');
+      if (!btn) return;
+      const n = Number(btn.dataset.count);
+      if (n !== 1 && n !== 2 && n !== 3) return;
+      rjmCount = n;
+      renderReaderJpgModal();
+    });
+    $('#rjmMonths').addEventListener('click', function (ev) {
+      const btn = ev.target.closest('.rjm-month');
+      if (!btn) return;
+      const key = btn.dataset.month;
+      const i = rjmSelected.indexOf(key);
+      if (i !== -1) {
+        if (rjmCount === 1) return;
+        rjmSelected.splice(i, 1);
+      } else {
+        if (rjmSelected.length >= rjmCount) rjmSelected.shift();
+        rjmSelected.push(key);
+        rjmSelected.sort();
+      }
+      renderReaderJpgModal();
+    });
+    $('#rjmOk').addEventListener('click', confirmReaderJpg);
+    $('#rjmCancel').addEventListener('click', closeReaderJpgModal);
+    $('#rjmClose').addEventListener('click', closeReaderJpgModal);
+    $('#readerJpgModal').addEventListener('click', function (ev) {
+      if (ev.target === ev.currentTarget) closeReaderJpgModal();
+    });
+    document.addEventListener('keydown', function (ev) {
+      if (ev.key === 'Escape' && !$('#readerJpgModal').hidden) closeReaderJpgModal();
     });
     $('#congInput').addEventListener('input', function (ev) {
       state.congregation = ev.target.value;
@@ -2737,10 +3002,130 @@ details.help li{margin-bottom:4px}
     ctx.fillText(t, x, y + rowH / 2 + 10);
   }
 
-  /* Descarga el programa de Presidentes y Lectores con el formato del modelo. */
-  function exportReadersJPG() {
-    const dates = readerDates();
-    const map = readerAssignMonth();
+  /* ---------- Descarga de Presidentes y Lectores (1 a 3 meses) ---------- */
+
+  let rjmCount = 1;
+  let rjmSelected = [];
+  let rjmOptions = [];
+
+  function readerHasData(mk) {
+    const map = state.readers.assign && state.readers.assign[mk];
+    if (!map || typeof map !== 'object') return false;
+    return Object.keys(map).some(function (k) {
+      const rec = map[k];
+      return !!(rec && ((String(rec.p || '').trim()) || (String(rec.l || '').trim())));
+    });
+  }
+
+  // Mes actual (el que se está mirando) y los posteriores.
+  function readerMonthChoices() {
+    const p = state.month.split('-').map(Number);
+    const out = [];
+    for (let i = 0; i < 24; i++) {
+      const mk = monthKeyOf(new Date(p[0], p[1] - 1 + i, 1));
+      out.push({ key: mk, title: monthTitle(mk), loaded: readerHasData(mk) });
+    }
+    return out;
+  }
+
+  function ensureRjmSelection() {
+    rjmSelected = rjmSelected.filter(function (k) {
+      return rjmOptions.some(function (o) { return o.key === k; });
+    });
+    rjmSelected.sort();
+    if (rjmSelected.length > rjmCount) rjmSelected = rjmSelected.slice(0, rjmCount);
+    const need = rjmCount - rjmSelected.length;
+    if (need > 0) {
+      // Primero completa con meses que ya tienen nombres cargados; si faltan,
+      // con los meses siguientes en orden.
+      const available = rjmOptions.filter(function (o) { return rjmSelected.indexOf(o.key) === -1; });
+      const picked = available.filter(function (o) { return o.loaded; })
+        .concat(available.filter(function (o) { return !o.loaded; }))
+        .slice(0, need)
+        .map(function (o) { return o.key; });
+      rjmSelected = rjmSelected.concat(picked).sort();
+    }
+  }
+
+  function renderReaderJpgModal() {
+    ensureRjmSelection();
+    document.querySelectorAll('#rjmCounts .rjm-count').forEach(function (b) {
+      const on = Number(b.dataset.count) === rjmCount;
+      b.classList.toggle('on', on);
+      b.setAttribute('aria-pressed', String(on));
+    });
+    const box = $('#rjmMonths');
+    if (box) {
+      box.innerHTML = '';
+      rjmOptions.forEach(function (o) {
+        const on = rjmSelected.indexOf(o.key) !== -1;
+        const b = document.createElement('button');
+        b.type = 'button';
+        b.className = 'rjm-month' + (on ? ' on' : '') + (o.loaded ? '' : ' empty');
+        b.dataset.month = o.key;
+        b.title = o.loaded ? 'Mes con nombres cargados' : 'Mes sin nombres cargados';
+        b.setAttribute('aria-pressed', String(on));
+        const dot = document.createElement('span');
+        dot.className = 'dot';
+        dot.hidden = !o.loaded;
+        b.appendChild(dot);
+        b.appendChild(document.createTextNode(o.title));
+        box.appendChild(b);
+      });
+    }
+    const note = $('#rjmNote');
+    if (note) {
+      const titles = rjmSelected.map(function (k) { return monthTitle(k); });
+      const empties = rjmSelected.filter(function (k) {
+        const o = rjmOptions.filter(function (x) { return x.key === k; })[0];
+        return !o || !o.loaded;
+      });
+      note.classList.remove('warn');
+      if (rjmSelected.length !== rjmCount) {
+        note.textContent = 'Elegí ' + rjmCount + (rjmCount === 1 ? ' mes' : ' meses') +
+          ' (' + rjmSelected.length + ' de ' + rjmCount + ').';
+      } else if (empties.length) {
+        note.textContent = 'Se descargará' + (rjmCount === 1 ? '' : 'n') + ': ' +
+          titles.join(' + ') + '. ' +
+          (empties.length === 1 ? 'Ese mes no tiene nombres cargados.' : 'Algunos meses no tienen nombres cargados.') +
+          ' Las filas vacías salen en blanco.';
+        note.classList.add('warn');
+      } else {
+        note.textContent = 'Se descargará' + (rjmCount === 1 ? '' : 'n') + ': ' + titles.join(' + ') + '.';
+      }
+    }
+    const ok = $('#rjmOk');
+    if (ok) ok.disabled = rjmSelected.length !== rjmCount;
+  }
+
+  function openReaderJpgModal() {
+    rjmOptions = readerMonthChoices();
+    rjmCount = 1;
+    rjmSelected = rjmOptions.length ? [rjmOptions[0].key] : [state.month];
+    renderReaderJpgModal();
+    const modal = $('#readerJpgModal');
+    if (modal) modal.hidden = false;
+    const ok = $('#rjmOk');
+    if (ok) ok.focus();
+  }
+
+  function closeReaderJpgModal() {
+    const modal = $('#readerJpgModal');
+    if (modal) modal.hidden = true;
+  }
+
+  function confirmReaderJpg() {
+    if (rjmSelected.length !== rjmCount) return;
+    const months = rjmSelected.slice().sort();
+    closeReaderJpgModal();
+    exportReadersJPG(months);
+  }
+
+  /* Descarga el programa de Presidentes y Lectores con el formato del modelo.
+     monthsArg: lista de 1 a 3 meses (claves YYYY-MM); cada uno se apila en la
+     misma imagen con su propia barra de encabezado. */
+  function exportReadersJPG(monthsArg) {
+    const months = (Array.isArray(monthsArg) && monthsArg.length ? monthsArg : [state.month]).slice(0, 3);
     const FAMILY = '"Segoe UI", system-ui, -apple-system, Arial, sans-serif';
     const PURPLE = '#6c4e9b';
     const LAVENDER = '#ede8f4';
@@ -2755,9 +3140,23 @@ details.help li{margin-bottom:4px}
     const HEAD_H = 79;
     const ROW_H = 96;
     const FOOT = 30;
+    const MONTH_GAP = 26;
     const COLS = [290, 355, 369];
-    const rows = Math.max(dates.length, 1);
-    const H = TABLE_TOP + HEAD_H + rows * ROW_H + FOOT;
+    const x1 = COLS[0];
+    const x2 = COLS[0] + COLS[1];
+
+    const sections = months.map(function (mk) {
+      const p = mk.split('-').map(Number);
+      return {
+        key: mk,
+        monthIndex: p[1] - 1,
+        dates: readerDatesForMonth(mk),
+        map: (state.readers.assign && state.readers.assign[mk]) || {}
+      };
+    });
+    const totalRows = sections.reduce(function (a, s) { return a + Math.max(s.dates.length, 1); }, 0);
+    const gaps = MONTH_GAP * Math.max(sections.length - 1, 0);
+    const H = TABLE_TOP + sections.length * HEAD_H + totalRows * ROW_H + gaps + FOOT;
 
     const canvas = document.createElement('canvas');
     canvas.width = W * S;
@@ -2788,54 +3187,68 @@ details.help li{margin-bottom:4px}
     ctx.font = '700 21px ' + FAMILY;
     ctx.fillText('Reunión de fin de semana', W / 2, SUB_Y);
 
-    /* Barra de encabezado */
-    ctx.fillStyle = PURPLE;
-    ctx.fillRect(0, TABLE_TOP, W, HEAD_H);
-    const x1 = COLS[0];
-    const x2 = COLS[0] + COLS[1];
-    ctx.fillStyle = '#ffffff';
-    ctx.font = '700 29px ' + FAMILY;
-    ctx.textAlign = 'left';
-    const mk = state.month.split('-').map(Number);
-    ctx.fillText(MONTHS[mk[1] - 1].toUpperCase(), 62, TABLE_TOP + 50);
-    ctx.fillText('PRESIDENTE', x1 + 10, TABLE_TOP + 50);
-    ctx.fillText('LECTOR', x2 + 8, TABLE_TOP + 50);
+    /* Secciones (una por mes) */
+    let y = TABLE_TOP;
+    sections.forEach(function (sec, si) {
+      if (si > 0) y += MONTH_GAP;
+      const headTop = y;
 
-    /* Filas */
-    dates.forEach(function (r, i) {
-      const y = TABLE_TOP + HEAD_H + i * ROW_H;
+      ctx.fillStyle = PURPLE;
+      ctx.fillRect(0, y, W, HEAD_H);
+      ctx.fillStyle = '#ffffff';
+      ctx.font = '700 29px ' + FAMILY;
+      ctx.textAlign = 'left';
+      ctx.fillText(MONTHS[sec.monthIndex].toUpperCase(), 62, y + 50);
+      ctx.fillText('PRESIDENTE', x1 + 10, y + 50);
+      ctx.fillText('LECTOR', x2 + 8, y + 50);
+      y += HEAD_H;
 
-      ctx.fillStyle = LAVENDER;
-      ctx.fillRect(0, y, x1, ROW_H);
+      const rows = Math.max(sec.dates.length, 1);
+      if (!sec.dates.length) {
+        const cy = y + ROW_H / 2 + 10;
+        ctx.fillStyle = '#c4c9d2';
+        ctx.font = '400 22px ' + FAMILY;
+        ctx.textAlign = 'center';
+        ctx.fillText('—', x1 / 2, cy);
+      }
 
-      ctx.fillStyle = INK;
-      ctx.font = '700 27px ' + FAMILY;
-      ctx.textAlign = 'center';
-      ctx.fillText(r.date && !isNaN(r.date.getDate()) ? String(r.date.getDate()) : '--', x1 / 2, y + ROW_H / 2 + 10);
+      sec.dates.forEach(function (r, i) {
+        const rowTop = y + i * ROW_H;
 
-      const rec = map[r.key] || { p: '', l: '' };
-      drawReaderCell(ctx, rec.p, x1 + 12, y, COLS[1] - 24, ROW_H, FAMILY, INK);
-      drawReaderCell(ctx, rec.l, x2 + 12, y, COLS[2] - 24, ROW_H, FAMILY, INK);
+        ctx.fillStyle = LAVENDER;
+        ctx.fillRect(0, rowTop, x1, ROW_H);
 
+        ctx.fillStyle = INK;
+        ctx.font = '700 27px ' + FAMILY;
+        ctx.textAlign = 'center';
+        ctx.fillText(r.date && !isNaN(r.date.getDate()) ? String(r.date.getDate()) : '--', x1 / 2, rowTop + ROW_H / 2 + 10);
+
+        const rec = sec.map[r.key] || { p: '', l: '' };
+        drawReaderCell(ctx, rec.p, x1 + 12, rowTop, COLS[1] - 24, ROW_H, FAMILY, INK);
+        drawReaderCell(ctx, rec.l, x2 + 12, rowTop, COLS[2] - 24, ROW_H, FAMILY, INK);
+
+        ctx.strokeStyle = BORDER;
+        ctx.lineWidth = 1;
+        ctx.beginPath();
+        ctx.moveTo(0, rowTop + ROW_H - 0.5);
+        ctx.lineTo(W, rowTop + ROW_H - 0.5);
+        ctx.stroke();
+      });
+
+      /* Líneas verticales de este mes */
+      const secBottom = y + rows * ROW_H;
       ctx.strokeStyle = BORDER;
       ctx.lineWidth = 1;
       ctx.beginPath();
-      ctx.moveTo(0, y + ROW_H - 0.5);
-      ctx.lineTo(W, y + ROW_H - 0.5);
+      ctx.moveTo(x1 + 0.5, headTop + HEAD_H);
+      ctx.lineTo(x1 + 0.5, secBottom);
+      ctx.moveTo(x2 + 0.5, headTop + HEAD_H);
+      ctx.lineTo(x2 + 0.5, secBottom);
       ctx.stroke();
+      y = secBottom;
     });
 
-    /* Líneas verticales */
-    ctx.strokeStyle = BORDER;
-    ctx.lineWidth = 1;
-    ctx.beginPath();
-    ctx.moveTo(x1 + 0.5, TABLE_TOP + HEAD_H);
-    ctx.lineTo(x1 + 0.5, H - FOOT);
-    ctx.moveTo(x2 + 0.5, TABLE_TOP + HEAD_H);
-    ctx.lineTo(x2 + 0.5, H - FOOT);
-    ctx.stroke();
-
-    const filename = 'presidentes-lectores-' + state.month + '.jpg';
+    const filename = 'presidentes-lectores-' + months.join('_') + '.jpg';
     canvas.toBlob(function (blob) {
       if (!blob) { toast('No se pudo generar la imagen'); return; }
       const url = URL.createObjectURL(blob);
@@ -2846,7 +3259,9 @@ details.help li{margin-bottom:4px}
       a.click();
       a.remove();
       setTimeout(function () { URL.revokeObjectURL(url); }, 4000);
-      toast('JPG de Presidentes y Lectores descargado');
+      toast(months.length > 1
+        ? 'JPG de Presidentes y Lectores descargado (' + months.length + ' meses)'
+        : 'JPG de Presidentes y Lectores descargado');
     }, 'image/jpeg', 0.94);
   }
 
