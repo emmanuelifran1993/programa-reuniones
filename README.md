@@ -5,7 +5,7 @@ Tiene dos pestañas, para el mismo mes:
 
 - **Tareas mecánicas**: Audio & Video, Micrófono, Plataforma y Acomodadores.
 - **Lectores y Presidentes**: presidente y lector de cada reunión de fin de semana.
-  Cada nombre puede tener marcados **P** (presidencia) y/o **L** (lectura).
+  Cada nombre puede tener marcados **P** (presidencia) y **L** (lectura).
 
 ## Uso
 
@@ -14,8 +14,9 @@ Abrir la página y usar los botones del panel «Compartir y respaldar»:
 - **Compartir link**: manda la dirección del programa para abrirlo en otro dispositivo.
 - **Guardar copia** / **Restaurar copia**: respaldo en `.json` de los datos.
 
-Los datos se guardan en el navegador de cada dispositivo (`localStorage`); no se
-sincronizan entre personas ni se envían a ningún servidor.
+Los datos se guardan en el navegador de cada dispositivo (`localStorage`) y también en
+una base de datos compartida (Firebase Firestore), así que los cambios los ven todos
+los que tengan el link, en tiempo real.
 
 El día de fin de semana es compartido: si se cambia en una pestaña, cambia en las dos.
 Cada pestaña descarga su propio JPG («Descargar JPG» usa la pestaña activa).
@@ -32,3 +33,50 @@ index.html   Programa completo (HTML + CSS + JS en un solo archivo)
 2. Subir el cambio al repositorio (rama `main`).
 
 GitHub Pages publica automáticamente la versión nueva en 1–2 minutos.
+
+## Sincronización en la nube (Firebase)
+
+La app usa el proyecto de Firebase **`programa-reuniones-app`** (Firestore, base
+`(default)`, región `southamerica-east1`). Todos los datos del programa viven en un
+solo documento:
+
+```
+programas/default   ->   { data: { ...estado del programa... }, updatedAt: timestamp }
+```
+
+- Al abrir la página se escucha ese documento con `onSnapshot`: cualquier cambio
+  hecho en otro dispositivo se aplica al instante, sin recargar.
+- Mientras se escribe o se cambia un dato, los cambios se suben solos (con un
+  pequeño retraso para no escribir en cada tecla).
+- Si no hay internet, la app sigue trabajando con `localStorage`; al reconectar se
+  envía lo que haya quedado pendiente.
+- El mes y la pestaña que cada uno está mirando son locales de cada dispositivo.
+- Si dos personas editan a la vez, prevalece el último cambio guardado.
+
+La configuración está al principio del script de `index.html` (`FIREBASE_CONFIG`,
+`REMOTE_COLLECTION`, `REMOTE_DOC_ID`). Las claves de Firebase para web son públicas:
+están pensadas para ir en el navegador. La seguridad depende de las reglas de
+Firestore, que permiten leer y escribir únicamente el documento `programas/default`:
+
+```
+rules_version = '2';
+service cloud.firestore {
+  match /databases/{database}/documents {
+    match /programas/{docId} {
+      allow read: if docId == 'default';
+      allow create, update: if docId == 'default'
+        && request.resource.data.keys().hasOnly(['data', 'updatedAt'])
+        && request.resource.data.keys().hasAll(['data', 'updatedAt'])
+        && request.resource.data.data is map
+        && request.resource.data.updatedAt is timestamp;
+      allow delete: if false;
+    }
+    match /{document=**} {
+      allow read, write: if false;
+    }
+  }
+}
+```
+
+Con esas reglas, cualquiera que tenga el link puede leer y modificar el programa;
+el resto del proyecto queda cerrado.
