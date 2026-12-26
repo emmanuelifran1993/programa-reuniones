@@ -21,6 +21,36 @@ los que tengan el link, en tiempo real.
 El día de fin de semana es compartido: si se cambia en una pestaña, cambia en las dos.
 Cada pestaña descarga su propio JPG («Descargar JPG» usa la pestaña activa).
 
+## Automatización
+
+El botón rojo **AUTOMATIZAR** aparece en las dos pestañas y cada vez que se pulsa
+vuelve a generar el mes con otra combinación:
+
+- **Tareas mecánicas**: reparte los puestos rotando entre las semanas y los meses.
+- **Presidentes y Lectores**: usa a todos los nombres habilitados antes de repetir,
+  rotando entre meses. Primero elige a quienes menos participaron en ese papel en los
+  demás meses; a igualdad, desempata una semilla que cambia en cada pulsación, así
+  que pulsar de nuevo AUTOMATIZAR da otra combinación u orden. En una misma reunión,
+  quien preside no queda como lector. Las filas con textos especiales que no están en
+  la lista (por ejemplo «Asamblea Regional») se conservan.
+
+En **Presidentes y Lectores**, «Descargar JPG» abre un cuadro para elegir entre 1, 2 o
+3 meses en una misma imagen (apilados, cada uno con su encabezado). Se pueden elegir
+el mes actual y los posteriores; los meses con nombres cargados se marcan con un punto
+verde.
+
+## Validaciones y reglas de asignación
+
+Al asignar manualmente un nombre a una tarea, la app avisa (y no permite) lo siguiente:
+
+- **Nadie repite dos tareas el mismo día**, excepto la combinación permitida
+  **presidente + micrófono del fin de semana**.
+- **Nunca un lector puede tener micrófono** (ni al revés). Si intentás poner de
+  micrófonista a alguien que ya tiene lectura ese día, aparece un cartel de aviso y la
+  asignación no se guarda.
+- Estas reglas aplican tanto a las tareas mecánicas (Audio, Micrófono, Plataforma,
+  Acomodadores) como a Presidentes y Lectores del fin de semana.
+
 ## Estructura
 
 ```
